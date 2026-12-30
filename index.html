@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eco Espaço &amp; Lazer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Espaço para festas com jardim tropical na Casa Verde Alta, Zona Norte de São Paulo. Eventos de até 150 convidados, fins de semana a partir de R$ 1.400. Agende sua visita pelo WhatsApp.">
+<title>Espaço para festas na Casa Verde, Zona Norte de SP | Eco Espaço &amp; Lazer</title>
+<meta name="description" content="Espaço para festas com jardim tropical na Casa Verde Alta, Zona Norte de SP. Até 150 convidados. Fim de semana a partir de R$ 1.400; segunda a quinta, R$ 700.">
+<link rel="canonical" href="https://renatozamboni.github.io/eco-espaco-site/">
 <meta name="theme-color" content="#f6f3ee">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Eco Espaço & Lazer · Clima de chácara sem pegar estrada">
-<meta property="og:description" content="Quintal tropical para festas de até 150 convidados na Casa Verde Alta, Zona Norte de SP. Fins de semana a partir de R$ 1.400.">
+<meta property="og:description" content="Quintal tropical para festas de até 150 convidados na Casa Verde Alta, Zona Norte de SP. Fim de semana a partir de R$ 1.400; de segunda a quinta, a partir de R$ 700.">
 <meta property="og:image" content="https://renatozamboni.github.io/eco-espaco-site/img/og-capa.jpg">
 <meta property="og:url" content="https://renatozamboni.github.io/eco-espaco-site/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e2320'/%3E%3Cg fill='none' stroke='%23d9a64b' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M33 56c1-12 0-24-2-33'/%3E%3Cpath d='M31 23c-6-6-14-6-20-2'/%3E%3Cpath d='M31 23c-3-8-10-12-17-12'/%3E%3Cpath d='M31 23c2-8 8-13 16-13'/%3E%3Cpath d='M31 23c6-4 15-3 21 3'/%3E%3Cpath d='M31 23c1 6-2 12-7 16'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;600;700&display=swap">
-<link rel="preload" as="image" href="img/hero-jardim-palmeira-640.jpg" imagesrcset="img/hero-jardim-palmeira-640.jpg 640w, img/hero-jardim-palmeira.jpg 900w" imagesizes="(max-width: 860px) 100vw, 45vw">
+<link rel="preload" as="image" type="image/webp" href="img/hero-jardim-palmeira-640.webp" imagesrcset="img/hero-jardim-palmeira-640.webp 640w, img/hero-jardim-palmeira.webp 900w" imagesizes="(max-width: 860px) 100vw, 45vw">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "EventVenue",
   "name": "Eco Espaço & Lazer",
   "description": "Espaço para festas e eventos de até 150 convidados, com jardim tropical, salão coberto e área gourmet com churrasqueira e forno a lenha na Zona Norte de São Paulo.",
+  "url": "https://renatozamboni.github.io/eco-espaco-site/",
   "telephone": "+55 11 97338-2873",
-  "email": "ecoespacoelazer@gmail.com",
   "image": "https://renatozamboni.github.io/eco-espaco-site/img/og-capa.jpg",
   "maximumAttendeeCapacity": 150,
-  "priceRange": "A partir de R$ 1.400",
+  "priceRange": "Fim de semana a partir de R$ 1.400; segunda a quinta a partir de R$ 700",
   "foundingDate": "2006",
   "address": {
     "@type": "PostalAddress",
@@ -56,7 +56,9 @@
   --night: #1b201d;         /* faixa escura */
   --on-night: #f2eee7;
   --on-night-2: #bdb8ae;
-  --wa: #1fa855;
+  --wa: #1fa855;           /* verde do ícone do WhatsApp */
+  --wa-btn: #147f42;       /* fundo dos botões de WhatsApp: verde mais fechado para o texto branco ter contraste */
+  --wa-btn-ink: #ffffff;
   --shadow: 0 22px 44px -26px rgba(30, 35, 32, .55);
 
   --f-display: "DM Serif Display", Georgia, "Times New Roman", serif;
@@ -68,14 +70,14 @@
   :root:not([data-theme="light"]) {
     --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #a9a79f; --line: #2c312d;
     --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --on-night: #f2eee7; --on-night-2: #b3aea4;
-    --wa: #25c264; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
+    --wa: #25c264; --wa-btn: #25c264; --wa-btn-ink: #0b1a10; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #a9a79f; --line: #2c312d;
   --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --on-night: #f2eee7; --on-night-2: #b3aea4;
-  --wa: #25c264; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
+  --wa: #25c264; --wa-btn: #25c264; --wa-btn-ink: #0b1a10; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
   color-scheme: dark;
 }
 
@@ -88,6 +90,7 @@ body {
 }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
 img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; }
 [hidden] { display: none !important; }
 figure { margin: 0; }
 a { color: inherit; }
@@ -121,7 +124,7 @@ p { margin: 0; }
 .btn svg { width: 22px; height: 22px; flex: none; }
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn-ink svg { color: var(--wa); }
-.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa { background: var(--wa-btn); color: var(--wa-btn-ink); }
 .btn-line { border-color: var(--ink); color: var(--ink); background: transparent; }
 .btn-brass { background: var(--brass); color: #1b1a16; }
 .btn-ghost-night { border-color: var(--on-night-2); color: var(--on-night); background: transparent; }
@@ -152,6 +155,7 @@ p { margin: 0; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .trust { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .95rem; color: var(--ink-2); }
 .trust b { color: var(--ink); }
+.hero-price { display: none; }
 .hero-photos { position: relative; min-width: 0; }
 .hero-photos .main img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: 220px 220px var(--radius) var(--radius); box-shadow: var(--shadow); }
 .hero-photos .main { width: 88%; margin-left: auto; }
@@ -167,7 +171,13 @@ p { margin: 0; }
   .hero-photos .main { width: 100%; }
   .hero-photos .main img { aspect-ratio: 5 / 4; border-radius: var(--radius); }
   .hero-photos .inset { display: none; }
+  /* No celular, o preço sobe para logo abaixo do título e sai da lista do fim */
+  .hero-price { display: grid; gap: 2px; margin-top: -8px; font-size: .98rem; line-height: 1.4; color: var(--ink-2); }
+  .hero-price b { color: var(--ink); }
+  .trust .t-preco { display: none; }
 }
+/* Em celular estreito, o título um pouco menor cabe em duas linhas e o preço aparece sem rolar */
+@media (max-width: 374px) { .hero h1 { font-size: 10.9vw; } }
 
 /* Varal de luzes */
 .lights { display: block; width: 100%; height: 40px; color: var(--ink-2); }
@@ -189,6 +199,8 @@ p { margin: 0; }
 .price .val { font: 400 clamp(2.3rem, 5vw, 2.9rem)/1 var(--f-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .price .val small { font-size: .5em; vertical-align: .55em; margin-right: 3px; }
 .price .when { font-size: .9rem; color: var(--ink-2); margin-top: 6px; }
+.price .wk { font-size: .95rem; color: var(--ink-2); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.price .wk b { color: var(--ink); }
 .price-notes { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: .97rem; color: var(--ink-2); }
 .price-notes li { padding-left: 18px; position: relative; }
 .price-notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
@@ -199,6 +211,7 @@ p { margin: 0; }
   .price { grid-template-columns: 1fr auto; align-items: end; padding: 18px 20px; }
   .price .from { margin-top: 0; }
   .price .val { grid-column: 2; grid-row: 1 / span 3; text-align: right; }
+  .price .wk { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; }
   .price-notes { grid-template-columns: 1fr; }
 }
 
@@ -214,7 +227,7 @@ p { margin: 0; }
 .dates li { display: grid; justify-items: center; min-width: 96px; padding: 12px 14px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; }
 .dates b { font: 400 2.2rem/1 var(--f-display); color: var(--brass); }
 .dates span { font-size: .8rem; color: var(--on-night-2); margin-top: 4px; }
-.season .offer { color: var(--on-night); font-size: 1.05rem; margin-bottom: 22px; }
+.season .offer { color: var(--on-night); font-size: 1.05rem; margin: 16px 0 22px; display: flex; flex-wrap: wrap; gap: 12px 36px; }
 .season .offer b { font: 400 1.6rem/1 var(--f-display); color: var(--brass); }
 .season-photo img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: var(--radius); }
 .season .note { font-size: .92rem; margin-top: 16px; }
@@ -286,7 +299,8 @@ form.qf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field textarea { min-height: 88px; resize: vertical; }
 .qf .btn { grid-column: 1 / -1; }
 .qf .fine { grid-column: 1 / -1; font-size: .9rem; color: var(--ink-2); }
-.estimate { grid-column: 1 / -1; font-size: .98rem; background: var(--paper); border-radius: 12px; padding: 12px 14px; }
+.estimate { grid-column: 1 / -1; font-size: .98rem; background: var(--paper); border: 1.5px solid transparent; border-radius: 12px; padding: 12px 14px; }
+.estimate.alerta { border-color: var(--brass); font-weight: 600; }
 @media (max-width: 860px) { .quote .wrap { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { form.qf { grid-template-columns: 1fr; } }
 
@@ -332,7 +346,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 .wa-float {
   position: fixed; z-index: 70; right: calc(22px + env(safe-area-inset-right, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--wa); color: #fff; box-shadow: 0 12px 28px -10px rgba(0,0,0,.45);
+  background: var(--wa-btn); color: var(--wa-btn-ink); box-shadow: 0 12px 28px -10px rgba(0,0,0,.45);
 }
 .wa-float svg { width: 32px; height: 32px; }
 @media (max-width: 760px) {
@@ -390,6 +404,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="hero-copy">
         <span class="eyebrow">Casa Verde Alta · Zona Norte de SP</span>
         <h1>Clima de chácara, <em>sem pegar estrada.</em></h1>
+        <p class="hero-price"><span>Fins de semana a partir de <b>R$&nbsp;1.400</b></span><span>Segunda a quinta a partir de <b>R$&nbsp;700</b></span></p>
         <p class="lede">Um quintal tropical escondido no bairro, com palmeira, jardim, salão coberto e churrasqueira com forno a lenha. Para festas de até 150 convidados, perto de casa.</p>
         <div class="hero-ctas">
           <a class="btn btn-wa" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero agendar uma visita." href="https://wa.me/5511973382873" target="_blank" rel="noopener">
@@ -398,7 +413,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <a class="btn btn-line" href="#precos">Ver preços</a>
         </div>
         <ul class="trust">
-          <li>Fins de semana a partir de <b>R$ 1.400</b></li>
+          <li class="t-preco">Fins de semana a partir de <b>R$&nbsp;1.400</b></li>
+          <li class="t-preco">Segunda a quinta a partir de <b>R$&nbsp;700</b></li>
           <li><b>Até 150</b> convidados</li>
           <li>Área <b>coberta</b> e ao ar livre</li>
           <li>Festas <b>desde 2006</b></li>
@@ -406,10 +422,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
       <div class="hero-photos">
         <figure class="main">
-          <img src="img/hero-jardim-palmeira-640.jpg" srcset="img/hero-jardim-palmeira-640.jpg 640w, img/hero-jardim-palmeira.jpg 900w" sizes="(max-width: 860px) 100vw, 45vw" alt="Jardim tropical com palmeira, bananeiras e caminho de pedras sob céu azul" width="900" height="1200" fetchpriority="high">
+          <picture><source type="image/webp" srcset="img/hero-jardim-palmeira-640.webp 640w, img/hero-jardim-palmeira.webp 900w" sizes="(max-width: 860px) 100vw, 45vw"><img src="img/hero-jardim-palmeira-640.jpg" srcset="img/hero-jardim-palmeira-640.jpg 640w, img/hero-jardim-palmeira.jpg 900w" sizes="(max-width: 860px) 100vw, 45vw" alt="Jardim tropical com palmeira, bananeiras e caminho de pedras sob céu azul" width="900" height="1200" fetchpriority="high"></picture>
         </figure>
         <figure class="inset">
-          <img src="img/salao-coberto-640.jpg" alt="Salão coberto com vigas de madeira e mesas com toalha" width="640" height="853" loading="lazy">
+          <picture><source type="image/webp" srcset="img/salao-coberto-640.webp"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com vigas de madeira e mesas com toalha" width="640" height="853" loading="lazy"></picture>
           <figcaption>O salão coberto, ao lado do jardim</figcaption>
         </figure>
       </div>
@@ -422,17 +438,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="section-head">
         <span class="eyebrow">Preços</span>
         <h2>Quanto custa a sua festa</h2>
-        <p class="lede">Sábado ou domingo, mesmo valor, com turno de até 6 horas. Valores para 2027. O valor final depende da data: mande a sua no WhatsApp e respondemos com o valor certinho.</p>
+        <p class="lede">Sábado ou domingo, mesmo valor, com turno de até 6 horas. De segunda a quinta, quando não é feriado, a casa sai pela metade. Valores para 2027. O valor final depende da data: mande a sua no WhatsApp e respondemos com o valor certinho.</p>
       </div>
       <div class="prices">
-        <div class="price"><span class="who">Até 50 convidados</span><span class="from">a partir de</span><span class="val"><small>R$</small>1.400</span><span class="when">sábado ou domingo</span></div>
-        <div class="price"><span class="who">Até 100 convidados</span><span class="from">a partir de</span><span class="val"><small>R$</small>1.600</span><span class="when">sábado ou domingo</span></div>
-        <div class="price"><span class="who">Até 150 convidados</span><span class="from">a partir de</span><span class="val"><small>R$</small>1.800</span><span class="when">sábado ou domingo</span></div>
+        <div class="price"><span class="who">Até 50 convidados</span><span class="from">a partir de</span><span class="val"><small>R$</small>1.400</span><span class="when">sábado, domingo ou feriado</span><span class="wk">Segunda a quinta: a partir de <b>R$&nbsp;700</b></span></div>
+        <div class="price"><span class="who">Até 100 convidados</span><span class="from">a partir de</span><span class="val"><small>R$</small>1.600</span><span class="when">sábado, domingo ou feriado</span><span class="wk">Segunda a quinta: a partir de <b>R$&nbsp;800</b></span></div>
+        <div class="price"><span class="who">Até 150 convidados</span><span class="from">a partir de</span><span class="val"><small>R$</small>1.800</span><span class="when">sábado, domingo ou feriado</span><span class="wk">Segunda a quinta: a partir de <b>R$&nbsp;900</b></span></div>
       </div>
       <ul class="price-notes">
-        <li><b>Sexta à noite:</b> a partir de R$ 1.200 (até 50 convidados).</li>
-        <li><b>Durante a semana:</b> consulte. Ótimo para cursos, palestras, treinamentos, grupos e aulas.</li>
-        <li><b>Vésperas de feriado e datas especiais</b> têm valor diferenciado.</li>
+        <li><b>Segunda a quinta:</b> metade do valor, quando não é feriado. Vale para festa e também para curso, palestra, treinamento e grupo.</li>
+        <li><b>Sexta à noite:</b> a partir de R$&nbsp;1.200 (até 50 convidados).</li>
+        <li><b>Feriados e Carnaval</b> seguem o valor de sábado e domingo. Vésperas de feriado e datas especiais têm valor diferenciado.</li>
         <li><b>Inclui</b> mesas, cadeiras, cozinha de apoio, churrasqueira e forno a lenha. A limpeza depois da festa e o gás ficam por conta de quem aluga.</li>
       </ul>
       <div class="prices-cta">
@@ -449,13 +465,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <span class="eyebrow">Agenda 2027</span>
         <h2 id="t-agenda">A sua festa de 2027, <em>no meio do verde</em></h2>
         <p>Aniversário, festa infantil nas férias, Carnaval, chá revelação ou encontro da firma: junte todo mundo num quintal com jardim, churrasqueira, forno a lenha e salão coberto, sem ninguém precisar arrumar a casa nem pegar estrada. Os sábados são os primeiros a sair, então vale garantir a data cedo.</p>
-        <p class="offer">Sábado ou domingo a partir de <b>R$ 1.400</b> · consulte o valor da sua data</p>
-        <a class="btn btn-brass" data-wa="Olá! Vim pelo site e quero saber as datas livres de 2027 no Eco Espaço & Lazer." href="https://wa.me/5511973382873" target="_blank" rel="noopener">
+        <p class="offer"><span>Sábado ou domingo<br>a partir de <b>R$&nbsp;1.400</b></span><span>Segunda a quinta, fora feriado<br>a partir de <b>R$&nbsp;700</b></span></p>
+        <a class="btn btn-brass" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero saber as datas livres de 2027." href="https://wa.me/5511973382873" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-wa"/></svg>Ver datas de 2027
         </a>
       </div>
       <figure class="season-photo">
-        <img src="img/area-gourmet-640.jpg" srcset="img/area-gourmet-640.jpg 640w, img/area-gourmet.jpg 900w" sizes="(max-width: 860px) 100vw, 42vw" alt="Área gourmet com churrasqueira, forno a lenha, bar e buffet montado" loading="lazy" width="900" height="1200">
+        <picture><source type="image/webp" srcset="img/area-gourmet-640.webp 640w, img/area-gourmet.webp 900w" sizes="(max-width: 860px) 100vw, 42vw"><img src="img/area-gourmet-640.jpg" srcset="img/area-gourmet-640.jpg 640w, img/area-gourmet.jpg 900w" sizes="(max-width: 860px) 100vw, 42vw" alt="Área gourmet com churrasqueira, forno a lenha, bar e buffet montado" loading="lazy" width="900" height="1200"></picture>
       </figure>
     </div>
   </section>
@@ -469,27 +485,27 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
       <ol class="tour">
         <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/corredor-entrada.jpg" data-cap="Corredor de entrada"><img src="img/corredor-entrada-640.jpg" alt="Corredor de entrada com cerca viva de um lado e plantas do outro" loading="lazy" width="640" height="853"></button></div>
+          <div class="stop-photo"><button type="button" data-lb="img/corredor-entrada.jpg" data-cap="Corredor de entrada"><picture><source type="image/webp" srcset="img/corredor-entrada-640.webp"><img src="img/corredor-entrada-640.jpg" alt="Corredor de entrada com cerca viva de um lado e plantas do outro" loading="lazy" width="640" height="853"></picture></button></div>
           <div class="stop-text"><h3>A chegada pelo corredor verde</h3><p>Da rua, um corredor coberto entre a cerca viva e as plantas já avisa que a festa vai ser diferente.</p></div>
         </li>
         <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="Pátio com palmeira e jardim tropical"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira, bananeiras e piso de pedra" loading="lazy" width="640" height="853"></button></div>
+          <div class="stop-photo"><button type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="Pátio com palmeira e jardim tropical"><picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira, bananeiras e piso de pedra" loading="lazy" width="640" height="853"></picture></button></div>
           <div class="stop-text"><h3>O pátio da palmeira</h3><p>O coração da casa. Palmeira alta, bananeiras, helicônias e luzes de jardim que acendem quando escurece. É aqui que todo mundo tira foto.</p></div>
         </li>
         <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/salao-coberto.jpg" data-cap="Salão coberto"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com telhado aparente, vigas de madeira e mesas com toalha" loading="lazy" width="640" height="853"></button></div>
+          <div class="stop-photo"><button type="button" data-lb="img/salao-coberto.jpg" data-cap="Salão coberto"><picture><source type="image/webp" srcset="img/salao-coberto-640.webp"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com telhado aparente, vigas de madeira e mesas com toalha" loading="lazy" width="640" height="853"></picture></button></div>
           <div class="stop-text"><h3>O salão coberto</h3><p>Telha aparente, vigas de madeira, folhagens penduradas e ventilador de teto. Cabe a mesa da família inteira, com o jardim logo ao lado.</p></div>
         </li>
         <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira de tijolo, forno a lenha, balcão de bar e buffet montado" loading="lazy" width="640" height="853"></button></div>
+          <div class="stop-photo"><button type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><picture><source type="image/webp" srcset="img/area-gourmet-640.webp"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira de tijolo, forno a lenha, balcão de bar e buffet montado" loading="lazy" width="640" height="853"></picture></button></div>
           <div class="stop-text"><h3>Churrasqueira, forno a lenha e bar</h3><p>Churrasqueira de tijolo, forno para pizza e balcão de bar em granito, com placas antigas e discos na parede. O cheiro de churrasco chega antes do convite.</p></div>
         </li>
         <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/patio-area-relogios.jpg" data-cap="Pátio do guarda-sol e área dos relógios"><img src="img/patio-area-relogios-640.jpg" alt="Pátio com guarda-sol colorido, mesas e área coberta com parede de relógios" loading="lazy" width="640" height="853"></button></div>
+          <div class="stop-photo"><button type="button" data-lb="img/patio-area-relogios.jpg" data-cap="Pátio do guarda-sol e área dos relógios"><picture><source type="image/webp" srcset="img/patio-area-relogios-640.webp"><img src="img/patio-area-relogios-640.jpg" alt="Pátio com guarda-sol colorido, mesas e área coberta com parede de relógios" loading="lazy" width="640" height="853"></picture></button></div>
           <div class="stop-text"><h3>O lado do sol</h3><p>Guarda-sol, mesas no pátio e, logo atrás, a área coberta com a parede de relógios. Se chover, a festa passa para os salões cobertos sem perder a vista do jardim.</p></div>
         </li>
         <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira, pia e armários" loading="lazy" width="640" height="743"></button></div>
+          <div class="stop-photo"><button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><picture><source type="image/webp" srcset="img/cozinha-apoio-640.webp"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira, pia e armários" loading="lazy" width="640" height="743"></picture></button></div>
           <div class="stop-text"><h3>Os bastidores</h3><p>Cozinha completa com fogão, geladeira e bancada para o seu buffet, salão de apoio perto dos banheiros e uma sala de descanso para quem precisa de um respiro.</p></div>
         </li>
       </ol>
@@ -500,8 +516,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div class="story-photos">
         <span class="then-cap">O quintal em 2007</span>
-        <img class="then" src="img/quintal-2007.jpg" alt="Foto antiga do quintal, com piso claro, canteiros pequenos e cobertura metálica" loading="lazy" width="800" height="516">
-        <img class="now" src="img/patio-guarda-sol-640.jpg" alt="O pátio hoje, com palmeira, jardim e guarda-sol" loading="lazy" width="640" height="853">
+        <picture><source type="image/webp" srcset="img/quintal-2007.webp"><img class="then" src="img/quintal-2007.jpg" alt="Foto antiga do quintal, com piso claro, canteiros pequenos e cobertura metálica" loading="lazy" width="800" height="516"></picture>
+        <picture><source type="image/webp" srcset="img/patio-guarda-sol-640.webp"><img class="now" src="img/patio-guarda-sol-640.jpg" alt="O pátio hoje, com palmeira, jardim e guarda-sol" loading="lazy" width="640" height="853"></picture>
       </div>
       <div class="story-text">
         <span class="eyebrow">Nossa história</span>
@@ -513,7 +529,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <span class="eyebrow">Eventos da casa</span>
           <h3>De vez em quando, a casa abre as portas para todo mundo</h3>
           <p>Já rolou o <b>Flashback Sunset</b>: anos 70, 80 e 90 no quintal, das 14h às 22h, com porções, feira de expositores e campanha do agasalho. Quer saber quando vai ter o próximo?</p>
-          <a class="btn btn-line" data-wa="Olá! Vim pelo site e quero saber do próximo evento aberto do Eco Espaço & Lazer." href="https://wa.me/5511973382873" target="_blank" rel="noopener">Quero saber do próximo</a>
+          <a class="btn btn-line" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero saber do próximo evento aberto." href="https://wa.me/5511973382873" target="_blank" rel="noopener">Quero saber do próximo</a>
         </div>
       </div>
     </div>
@@ -534,9 +550,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="weekday">
         <div>
           <h3>Durante a semana, o espaço também é seu</h3>
-          <p>Aulas de dança e yoga, células e encontros de igreja, oficinas, ensaios fotográficos no jardim e gravação de vídeo e podcast. Aluguel por encontro para grupos fixos.</p>
+          <p>De segunda a quinta, quando não é feriado, a casa sai pela metade do valor: a partir de R$&nbsp;700 para até 50 convidados. Serve para aniversário, confraternização, curso, palestra e treinamento.</p>
+          <p>Também recebe aulas de dança e yoga, células e encontros de igreja, oficinas, ensaios fotográficos no jardim e gravação de vídeo e podcast. Para grupos fixos, o aluguel é por encontro.</p>
         </div>
-        <a class="btn btn-line" data-wa="Olá! Vim pelo site e tenho interesse no espaço durante a semana para um grupo/aula." href="https://wa.me/5511973382873" target="_blank" rel="noopener">Falar sobre grupos</a>
+        <a class="btn btn-line" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e tenho interesse no espaço durante a semana." href="https://wa.me/5511973382873" target="_blank" rel="noopener">Falar sobre dia de semana</a>
       </div>
     </div>
   </section>
@@ -613,7 +630,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <option value="Ainda não sei">Ainda não sei</option>
           </select>
         </div>
-        <p class="estimate" id="estimate" aria-live="polite">Fim de semana, até 50 convidados: a partir de <b>R$ 1.400</b></p>
+        <p class="estimate" id="estimate" aria-live="polite">Fim de semana, até 50 convidados: a partir de <b>R$&nbsp;1.400</b>. De segunda a quinta, fora feriado, <b>R$&nbsp;700</b>.</p>
         <div class="field full"><label for="q-obs">Algo mais? (opcional)</label><textarea id="q-obs" name="obs" placeholder="Horário que imagina, se vai ter churrasco, buffet..."></textarea></div>
         <button class="btn btn-wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
         <p class="fine">A data só fica garantida depois da confirmação e do sinal.</p>
@@ -628,14 +645,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <h2>Mais fotos da casa</h2>
       </div>
       <div class="gallery">
-        <button type="button" data-lb="img/hero-jardim-palmeira.jpg" data-cap="Jardim com palmeira"><img src="img/hero-jardim-palmeira-640.jpg" alt="Jardim com palmeira, bananeiras e caminho de pedras" loading="lazy" width="640" height="853"></button>
-        <button type="button" data-lb="img/patio-guarda-sol.jpg" data-cap="Pátio com guarda-sol"><img src="img/patio-guarda-sol-640.jpg" alt="Pátio com palmeira, guarda-sol e mesas brancas" loading="lazy" width="640" height="853"></button>
-        <button type="button" data-lb="img/salao-coberto.jpg" data-cap="Salão coberto"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com vigas de madeira e mesas com toalha" loading="lazy" width="640" height="853"></button>
-        <button type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira, forno a lenha e bar" loading="lazy" width="640" height="853"></button>
-        <button type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="Pátio visto da área coberta"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira visto da área coberta" loading="lazy" width="640" height="853"></button>
-        <button type="button" data-lb="img/salao-apoio.jpg" data-cap="Salão de apoio"><img src="img/salao-apoio-640.jpg" alt="Salão de apoio azulejado com sofá e mesas" loading="lazy" width="640" height="725"></button>
-        <button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira e armários" loading="lazy" width="640" height="743"></button>
-        <button type="button" data-lb="img/sala-descanso.jpg" data-cap="Sala de descanso"><img src="img/sala-descanso-640.jpg" alt="Sala de descanso com sofás, mesa de centro e pôsteres de cinema" loading="lazy" width="800" height="682"></button>
+        <button type="button" data-lb="img/hero-jardim-palmeira.jpg" data-cap="Jardim com palmeira"><picture><source type="image/webp" srcset="img/hero-jardim-palmeira-640.webp"><img src="img/hero-jardim-palmeira-640.jpg" alt="Jardim com palmeira, bananeiras e caminho de pedras" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/patio-guarda-sol.jpg" data-cap="Pátio com guarda-sol"><picture><source type="image/webp" srcset="img/patio-guarda-sol-640.webp"><img src="img/patio-guarda-sol-640.jpg" alt="Pátio com palmeira, guarda-sol e mesas brancas" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/salao-coberto.jpg" data-cap="Salão coberto"><picture><source type="image/webp" srcset="img/salao-coberto-640.webp"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com vigas de madeira e mesas com toalha" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><picture><source type="image/webp" srcset="img/area-gourmet-640.webp"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira, forno a lenha e bar" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="Pátio visto da área coberta"><picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira visto da área coberta" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/salao-apoio.jpg" data-cap="Salão de apoio"><picture><source type="image/webp" srcset="img/salao-apoio-640.webp"><img src="img/salao-apoio-640.jpg" alt="Salão de apoio azulejado com sofá e mesas" loading="lazy" width="640" height="725"></picture></button>
+        <button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><picture><source type="image/webp" srcset="img/cozinha-apoio-640.webp"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira e armários" loading="lazy" width="640" height="743"></picture></button>
+        <button type="button" data-lb="img/sala-descanso.jpg" data-cap="Sala de descanso"><picture><source type="image/webp" srcset="img/sala-descanso-640.webp"><img src="img/sala-descanso-640.jpg" alt="Sala de descanso com sofás, mesa de centro e pôsteres de cinema" loading="lazy" width="800" height="682"></picture></button>
       </div>
     </div>
   </section>
@@ -648,7 +665,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
       <div class="faq">
         <details><summary>Quantas pessoas cabem?</summary><p>Recebemos eventos de até 150 convidados. Me conta quantos você espera que eu te mostro a melhor forma de montar.</p></details>
-        <details><summary>Quanto custa?</summary><p>Sábado ou domingo (mesmo valor) a partir de R$ 1.400 para até 50 convidados, R$ 1.600 para até 100 e R$ 1.800 para até 150. Sexta à noite a partir de R$ 1.200. Durante a semana, consulte. O valor final depende da data. A limpeza depois da festa e o gás ficam por conta de quem aluga.</p></details>
+        <details><summary>Quanto custa?</summary><p>Sábado ou domingo (mesmo valor) a partir de R$&nbsp;1.400 para até 50 convidados, R$&nbsp;1.600 para até 100 e R$&nbsp;1.800 para até 150. De segunda a quinta, quando não é feriado, sai pela metade: R$&nbsp;700, R$&nbsp;800 e R$&nbsp;900. Sexta à noite a partir de R$&nbsp;1.200. Feriados e Carnaval seguem o valor de fim de semana, e vésperas de feriado e datas especiais têm valor diferenciado. O valor final depende da data. A limpeza depois da festa e o gás ficam por conta de quem aluga.</p></details>
         <details><summary>Qual é o horário da festa?</summary><p>O turno é de até 6 horas, de dia ou à noite, conforme a data. Qual horário você imagina?</p></details>
         <details><summary>Pode som alto?</summary><p>Música alta até as 22h. Depois, a festa pode continuar com som baixo na área dos fundos da casa, porque estamos num bairro residencial e respeitamos os vizinhos.</p></details>
         <details><summary>Posso levar meu buffet e minha bebida?</summary><p>Pode, sim. A cozinha de apoio, a churrasqueira e o forno a lenha ficam à disposição. Se quiser, também indicamos parceiros.</p></details>
@@ -668,8 +685,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <address>Rua Alexandre de Miranda, 41<br>Casa Verde Alta · São Paulo/SP</address>
         <ul class="contact-list">
           <li><span>WhatsApp</span><a href="https://wa.me/5511973382873" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer." target="_blank" rel="noopener">(11) 97338-2873</a></li>
-          <li><span>E-mail</span><a href="mailto:ecoespacoelazer@gmail.com">ecoespacoelazer@gmail.com</a></li>
-          <li><span>Facebook</span><a href="https://www.facebook.com/ecoespacoelazer" target="_blank" rel="noopener">/ecoespacoelazer</a></li>
         </ul>
         <div class="where-ctas">
           <a class="btn btn-brass" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero agendar uma visita." href="https://wa.me/5511973382873" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar visita</a>
@@ -678,7 +693,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
       </div>
       <figure>
-        <img src="img/patio-vista-coberta-640.jpg" srcset="img/patio-vista-coberta-640.jpg 640w, img/patio-vista-coberta.jpg 900w" sizes="(max-width: 860px) 100vw, 45vw" alt="Pátio do Eco Espaço & Lazer com palmeira e jardim" loading="lazy" width="900" height="1200">
+        <picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp 640w, img/patio-vista-coberta.webp 900w" sizes="(max-width: 860px) 100vw, 45vw"><img src="img/patio-vista-coberta-640.jpg" srcset="img/patio-vista-coberta-640.jpg 640w, img/patio-vista-coberta.jpg 900w" sizes="(max-width: 860px) 100vw, 45vw" alt="Pátio do Eco Espaço & Lazer com palmeira e jardim" loading="lazy" width="900" height="1200"></picture>
       </figure>
     </div>
   </section>
@@ -707,8 +722,40 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <script>
 (function () {
   var PHONE = "5511973382873";
-  function waUrl(t) { return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t); }
-  // Cada botão abre o WhatsApp com uma mensagem pronta que diz que veio do site
+
+  // De onde a pessoa veio. Vale o link com ?o=google (ou instagram, facebook, anuncio, gads, olx, ml, whatsapp, placa, maps);
+  // sem isso, vale o site de onde ela chegou (Google, Instagram ou Facebook). A mensagem do WhatsApp passa a dizer o canal.
+  var ONDE = {
+    google: "no Google", maps: "no Google Maps", instagram: "no Instagram", ig: "no Instagram", facebook: "no Facebook", fb: "no Facebook",
+    meta: "no Instagram ou no Facebook", anuncio: "em um anúncio", gads: "em um anúncio do Google", olx: "na OLX", ml: "no Mercado Livre",
+    whatsapp: "no WhatsApp", placa: "na placa da casa"
+  };
+  function conhece(k) { return Object.prototype.hasOwnProperty.call(ONDE, k); }
+  function canal() {
+    var k = "", q = null, h = "";
+    try { q = new URLSearchParams(location.search); } catch (e) {}
+    if (q) {
+      k = (q.get("o") || "").toLowerCase();
+      if (!conhece(k)) k = (q.get("utm_source") || "").toLowerCase();
+      if (!conhece(k) && q.get("gclid")) k = "gads";
+    }
+    if (!conhece(k)) { try { k = sessionStorage.getItem("eco-canal") || ""; } catch (e) { k = ""; } }
+    if (!conhece(k)) {
+      try { h = new URL(document.referrer).hostname; } catch (e) {}
+      k = /(^|\.)google\.com(\.br)?$/.test(h) ? "google" : /(^|\.)instagram\.com$/.test(h) ? "instagram" : /(^|\.)facebook\.com$/.test(h) ? "facebook" : (q && q.get("fbclid")) ? "meta" : "";
+    }
+    if (!conhece(k)) return "";
+    try { sessionStorage.setItem("eco-canal", k); } catch (e) {}
+    return ONDE[k];
+  }
+  // Sem canal conhecido, a mensagem continua dizendo que a pessoa veio pelo site
+  var SITE = "Vim pelo site do Eco Espaço & Lazer", VEIO = canal();
+  function comCanal(t) {
+    if (!VEIO) return t;
+    var v = "Vi o Eco Espaço & Lazer " + VEIO;
+    return t.replace(SITE + " e ", v + ", entrei no site e ").replace(SITE + ".", v + " e entrei no site.");
+  }
+  function waUrl(t) { return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(comCanal(t)); }
   document.querySelectorAll("[data-wa]").forEach(function (a) { a.href = waUrl(a.getAttribute("data-wa")); });
 
   // Varal de luzes
@@ -721,22 +768,81 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     }
   });
 
-  // Orçamento: mostra o valor de referência e monta a mensagem do WhatsApp
-  var PRICE = { "Até 50": "R$ 1.400", "De 51 a 100": "R$ 1.600", "De 101 a 150": "R$ 1.800" };
-  var conv = document.getElementById("q-conv"), tipo = document.getElementById("q-tipo"), est = document.getElementById("estimate");
-  function updateEstimate() {
-    if (tipo.value.indexOf("Curso") === 0) { est.innerHTML = "Cursos, palestras e grupos durante a semana: valor sob consulta"; return; }
-    var p = PRICE[conv.value];
-    est.innerHTML = p ? "Fim de semana, " + conv.value.toLowerCase() + " convidados: a partir de <b>" + p + "</b>" : "Fins de semana a partir de <b>R$ 1.400</b>";
+  // Orçamento: valor de referência pela data escolhida e mensagem pronta para o WhatsApp.
+  // Sábado, domingo e feriado: tabela cheia. Sexta à noite: valor divulgado só para até 50 convidados. Segunda a quinta sem feriado: metade.
+  // Véspera de feriado e datas especiais: valor diferenciado, sem número. Para mudar preço ou feriado, é aqui.
+  var TABELA = { "Até 50": 1400, "De 51 a 100": 1600, "De 101 a 150": 1800 };
+  var SEXTA = 1200; // sexta à noite, até 50 convidados
+  var FERIADOS = ["01-01", "01-25", "04-21", "05-01", "07-09", "09-07", "10-12", "11-02", "11-15", "11-20", "12-25"]; // fixos: nacionais, 25/01 (cidade) e 09/07 (estado)
+  var MOVEIS = [-48, -47, -2, 60]; // contados da Páscoa: segunda e terça de Carnaval, Sexta-feira Santa e Corpus Christi
+  var ESPECIAIS = ["12-24", "12-25", "12-31"];
+  var DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+  var conv = document.getElementById("q-conv"), tipo = document.getElementById("q-tipo"), campoData = document.getElementById("q-data"), est = document.getElementById("estimate");
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function md(d) { return p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+  function ymd(d) { return d.getFullYear() + "-" + md(d); }
+  function soma(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function pascoa(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
   }
-  conv.addEventListener("change", updateEstimate); tipo.addEventListener("change", updateEstimate);
+  function feriado(d) {
+    if (FERIADOS.indexOf(md(d)) >= 0) return true;
+    var p = pascoa(d.getFullYear()), k = ymd(d);
+    return MOVEIS.some(function (n) { return ymd(soma(p, n)) === k; });
+  }
+  function reais(n) { return "R$\u00a0" + String(n).replace(/(\d)(\d{3})$/, "$1.$2"); }
+  var hoje = soma(new Date(), 0), limite = new Date(hoje.getFullYear() + 3, 0, 1);
+  campoData.min = ymd(hoje); campoData.max = ymd(soma(limite, -1));
+  function lerData() {
+    var t = (campoData.value || "").trim(), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t), n = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
+    var p = m ? [+m[1], +m[2], +m[3]] : n ? [+n[3], +n[2], +n[1]] : null;
+    if (!p) return null;
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getMonth() === p[1] - 1 && d.getDate() === p[2] ? d : null; // 31/02 não existe
+  }
+  function estimativa() {
+    var faixa = TABELA.hasOwnProperty(conv.value) ? conv.value : "Até 50", base = TABELA[faixa], quem = faixa.toLowerCase() + " convidados";
+    var d = lerData(), r = { ok: true, dia: "", valor: 0, html: "" };
+    if (!d) {
+      r.html = tipo.value.indexOf("Curso") === 0
+        ? "Segunda a quinta, " + quem + ": a partir de <b>" + reais(base / 2) + "</b>, quando não é feriado. Escolha a data para ver o valor do dia."
+        : "Fim de semana, " + quem + ": a partir de <b>" + reais(base) + "</b>. De segunda a quinta, fora feriado, <b>" + reais(base / 2) + "</b>.";
+      return r;
+    }
+    if (d < hoje) { r.ok = false; r.html = "Essa data já passou. Escolha uma data de hoje em diante."; return r; }
+    if (d >= limite) { r.ok = false; r.html = "Confira o ano da data."; return r; }
+    var w = d.getDay(), nome = DIAS[w], Nome = nome.charAt(0).toUpperCase() + nome.slice(1);
+    r.dia = nome;
+    if (ESPECIAIS.indexOf(md(d)) >= 0) { r.dia += ", data especial"; r.html = "Essa é uma data especial, com valor diferenciado. Mande a data no WhatsApp e respondemos com o valor."; }
+    else if (feriado(d)) { r.dia += ", feriado"; r.valor = base; r.html = "Feriado, " + quem + ": a partir de <b>" + reais(base) + "</b>, o mesmo valor de sábado e domingo."; }
+    else if (feriado(soma(d, 1))) { r.dia += ", véspera de feriado"; r.html = "Véspera de feriado tem valor diferenciado. Mande a data no WhatsApp e respondemos com o valor."; }
+    else if (w === 0 || w === 6) { r.valor = base; r.html = Nome + ", " + quem + ": a partir de <b>" + reais(base) + "</b>"; }
+    else if (w === 5 && faixa === "Até 50") { r.valor = SEXTA; r.html = "Sexta à noite, " + quem + ": a partir de <b>" + reais(SEXTA) + "</b>"; }
+    else if (w === 5) { r.html = "Sexta à noite, " + quem + ": mande a data no WhatsApp e respondemos com o valor. Para até 50 convidados, a partir de <b>" + reais(SEXTA) + "</b>."; }
+    else { r.valor = base / 2; r.html = Nome + ", " + quem + ": a partir de <b>" + reais(base / 2) + "</b>, com os 50% de desconto de segunda a quinta."; }
+    return r;
+  }
+  function atualizar() {
+    var r = estimativa();
+    est.innerHTML = r.html; est.classList.toggle("alerta", !r.ok);
+    if (r.ok) campoData.removeAttribute("aria-invalid"); else campoData.setAttribute("aria-invalid", "true");
+    return r;
+  }
+  [conv, tipo, campoData].forEach(function (c) { c.addEventListener("change", atualizar); });
+  campoData.addEventListener("input", atualizar);
+  atualizar();
   document.getElementById("qf").addEventListener("submit", function (e) {
     e.preventDefault();
+    var r = atualizar();
+    if (!r.ok) { campoData.focus(); return; } // data passada ou ano errado: não abre o WhatsApp
     var v = function (id) { return (document.getElementById(id).value || "").trim(); };
-    var d = v("q-data"), dt = "a definir";
-    if (d) { var p = d.split("-"); dt = p[2] + "/" + p[1] + "/" + p[0]; }
+    var d = lerData(), dt = v("q-data") || "a definir";
+    if (d) dt = p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() + " (" + r.dia + ")";
     var msg = "Olá! Vim pelo site do Eco Espaço & Lazer e quero um orçamento." +
       (v("q-nome") ? "\nNome: " + v("q-nome") : "") + "\nData: " + dt + "\nEvento: " + v("q-tipo") + "\nConvidados: " + v("q-conv") +
+      (r.valor ? "\nValor que vi no site: a partir de " + reais(r.valor).replace("\u00a0", " ") + (TABELA.hasOwnProperty(v("q-conv")) ? "" : " (até 50 convidados)") : "") +
       (v("q-obs") ? "\nObs.: " + v("q-obs") : "");
     var a = document.createElement("a"); a.href = waUrl(msg); a.target = "_blank"; a.rel = "noopener";
     document.body.appendChild(a); a.click(); a.remove();
