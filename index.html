@@ -208,13 +208,13 @@ p { margin: 0; }
   .hero .eyebrow { letter-spacing: .08em; } /* o bairro numa linha só */
 }
 /* Em celular estreito, a caixa de preço aperta um pouco para cada linha caber inteira */
-@media (max-width: 350px) {
-  .hero .eyebrow { letter-spacing: .02em; }
+@media (max-width: 359px) {
   .hero-price > span { padding-inline: 11px; }
   .hero-price .q { font-size: .92rem; }
-  .hero-price .v { font-size: .85rem; }
+  .hero-price .v { font-size: .875rem; }
   .hero-price .v b { font-size: 1.3rem; }
 }
+@media (max-width: 350px) { .hero .eyebrow { letter-spacing: .02em; } }
 /* Em celular estreito, o título um pouco menor cabe em duas linhas e o preço aparece sem rolar */
 @media (max-width: 374px) { .hero h1 { font-size: 10.9vw; } }
 
