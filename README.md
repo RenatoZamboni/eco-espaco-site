@@ -1,6 +1,6 @@
 # Site do Eco Espaço & Lazer
 
-Site estático de uma página. Publicado com GitHub Pages a partir da pasta raiz deste repositório.
+Site estático de uma página, no ar em https://ecoespacoelazer.com.br/. Publicado com GitHub Pages a partir da pasta raiz deste repositório.
 
 - `index.html`: a página inteira (textos, estilo e funcionamento).
 - `img/`: fotos reais tratadas. Cada foto que aparece na página tem a versão `.webp` (mais leve, usada pelos navegadores atuais) e a `.jpg` (reserva e foto ampliada), com versão `-640` para celular.
@@ -14,15 +14,15 @@ Para saber de onde veio cada contato, use o link do site com `?o=` no final. A m
 
 | Onde o link vai ficar | Link |
 | --- | --- |
-| Perfil da empresa no Google | `https://renatozamboni.github.io/eco-espaco-site/?o=google` |
-| Bio do Instagram | `https://renatozamboni.github.io/eco-espaco-site/?o=instagram` |
-| Página do Facebook | `https://renatozamboni.github.io/eco-espaco-site/?o=facebook` |
-| Anúncio pago | `https://renatozamboni.github.io/eco-espaco-site/?o=anuncio` |
-| Anúncio do Google Ads | `https://renatozamboni.github.io/eco-espaco-site/?o=gads` |
-| OLX | `https://renatozamboni.github.io/eco-espaco-site/?o=olx` |
-| Mercado Livre | `https://renatozamboni.github.io/eco-espaco-site/?o=ml` |
-| Mensagem ou status do WhatsApp | `https://renatozamboni.github.io/eco-espaco-site/?o=whatsapp` |
-| Placa ou QR code na casa | `https://renatozamboni.github.io/eco-espaco-site/?o=placa` |
+| Perfil da empresa no Google | `https://ecoespacoelazer.com.br/?o=google` |
+| Bio do Instagram | `https://ecoespacoelazer.com.br/?o=instagram` |
+| Página do Facebook | `https://ecoespacoelazer.com.br/?o=facebook` |
+| Anúncio pago | `https://ecoespacoelazer.com.br/?o=anuncio` |
+| Anúncio do Google Ads | `https://ecoespacoelazer.com.br/?o=gads` |
+| OLX | `https://ecoespacoelazer.com.br/?o=olx` |
+| Mercado Livre | `https://ecoespacoelazer.com.br/?o=ml` |
+| Mensagem ou status do WhatsApp | `https://ecoespacoelazer.com.br/?o=whatsapp` |
+| Placa ou QR code na casa | `https://ecoespacoelazer.com.br/?o=placa` |
 
 Sem o `?o=`, o site ainda reconhece quem chega pela busca do Google, pelo Instagram ou pelo Facebook. Nos outros casos a mensagem diz "Vim pelo site". A lista de canais fica em `ONDE`, no fim do `index.html`.
 
@@ -41,6 +41,10 @@ Os feriados fixos ficam em `FERIADOS` (nacionais, 25/01 da cidade e 09/07 do est
 
 As versões `.webp` foram geradas a partir das fotos tratadas em tamanho cheio, no mesmo tamanho dos `.jpg`, com qualidade igual ou melhor que a deles. Ao trocar uma foto, gere de novo os dois formatos, nos dois tamanhos.
 
-## Quando o domínio próprio chegar
+## Domínio
 
-Troque `https://renatozamboni.github.io/eco-espaco-site/` pelo novo endereço em `index.html` (canonical, `og:url`, `og:image` e os dados estruturados), em `sitemap.xml` e em `robots.txt`.
+O site responde em `https://ecoespacoelazer.com.br/`. O domínio está ligado em Settings > Pages > Custom domain, com "Enforce HTTPS" marcado. No DNS do domínio, quatro registros A apontam para o GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153) e o `www` é um CNAME para `renatozamboni.github.io`.
+
+O endereço antigo, `https://renatozamboni.github.io/eco-espaco-site/`, leva sozinho para o novo e mantém o `?o=`.
+
+O endereço aparece escrito em `index.html` (canonical, `og:url`, `og:image` e os dados estruturados), em `sitemap.xml` e em `robots.txt`. Se o domínio mudar um dia, troque nesses lugares.
