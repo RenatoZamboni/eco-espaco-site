@@ -309,6 +309,7 @@ form.qf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; min-width: 0; background: var(--line); }
 .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+.gallery-night { margin: 34px 0 16px; }
 
 /* Dúvidas */
 .faq { display: grid; gap: 8px; max-width: 840px; }
@@ -662,6 +663,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><picture><source type="image/webp" srcset="img/cozinha-apoio-640.webp"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira e armários" loading="lazy" width="640" height="743"></picture></button>
         <button type="button" data-lb="img/sala-descanso.jpg" data-cap="Sala de descanso"><picture><source type="image/webp" srcset="img/sala-descanso-640.webp"><img src="img/sala-descanso-640.jpg" alt="Sala de descanso com sofás, mesa de centro e pôsteres de cinema" loading="lazy" width="800" height="682"></picture></button>
       </div>
+      <p class="lede gallery-night">Quando anoitece, as luzes do jardim acendem.</p>
+      <div class="gallery">
+        <button type="button" data-lb="img/palmeira-flores-roxas.jpg" data-cap="Palmeira e flores ao anoitecer"><picture><source type="image/webp" srcset="img/palmeira-flores-roxas-640.webp"><img src="img/palmeira-flores-roxas-640.jpg" alt="Palmeira e flores roxas do jardim sob o céu azul do anoitecer" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/patio-palmeira-noite.jpg" data-cap="Pátio à noite, com o jardim iluminado"><picture><source type="image/webp" srcset="img/patio-palmeira-noite-640.webp"><img src="img/patio-palmeira-noite-640.jpg" alt="Pátio à noite, com a palmeira e o jardim iluminado" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/corredor-iluminado.jpg" data-cap="Corredor de entrada à noite"><picture><source type="image/webp" srcset="img/corredor-iluminado-640.webp"><img src="img/corredor-iluminado-640.jpg" alt="Corredor de entrada coberto, com plantas dos dois lados e luzes no chão" loading="lazy" width="640" height="853"></picture></button>
+        <button type="button" data-lb="img/churrasqueira-balcao.jpg" data-cap="Churrasqueira e balcão do bar"><picture><source type="image/webp" srcset="img/churrasqueira-balcao-640.webp"><img src="img/churrasqueira-balcao-640.jpg" alt="Churrasqueira de tijolo e balcão curvo de granito, com luzes pendentes" loading="lazy" width="640" height="853"></picture></button>
+      </div>
     </div>
   </section>
 
@@ -702,7 +710,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
       </div>
       <figure>
-        <picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp 640w, img/patio-vista-coberta.webp 900w" sizes="(max-width: 860px) 100vw, 45vw"><img src="img/patio-vista-coberta-640.jpg" srcset="img/patio-vista-coberta-640.jpg 640w, img/patio-vista-coberta.jpg 900w" sizes="(max-width: 860px) 100vw, 45vw" alt="Pátio do Eco Espaço & Lazer com palmeira e jardim" loading="lazy" width="900" height="1200"></picture>
+        <picture><source type="image/webp" srcset="img/frente-casa-anoitecer-640.webp 640w, img/frente-casa-anoitecer.webp 900w" sizes="(max-width: 860px) 100vw, 45vw"><img src="img/frente-casa-anoitecer-640.jpg" srcset="img/frente-casa-anoitecer-640.jpg 640w, img/frente-casa-anoitecer.jpg 900w" sizes="(max-width: 860px) 100vw, 45vw" alt="Frente do Eco Espaço & Lazer ao anoitecer, com as luzes acesas e a área da frente" loading="lazy" width="900" height="1200" style="object-position:50% 72%"></picture>
       </figure>
     </div>
   </section>
