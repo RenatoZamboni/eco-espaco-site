@@ -41,6 +41,17 @@ Os feriados fixos ficam em `FERIADOS` (nacionais, 25/01 da cidade e 09/07 do est
 
 As versões `.webp` foram geradas a partir das fotos tratadas em tamanho cheio, no mesmo tamanho dos `.jpg`, com qualidade igual ou melhor que a deles. Ao trocar uma foto, gere de novo os dois formatos, nos dois tamanhos.
 
+A galeria "Um passeio pela casa" é uma fila só, de arrastar para o lado, logo depois da capa. Cada foto é um `<li class="shot">` em `index.html` e aparece uma vez, na ordem dos `<li>`: para mudar a ordem, mude a ordem deles. O `data-g` diz o ambiente (`jardim`, `salao`, `noite` ou `apoio`) e liga a foto ao botão de cima; o `data-lb` é a foto grande que abre ao tocar, e o `data-cap` é o título dela.
+
+## Fundo claro ou escuro
+
+O fundo se escolhe na primeira linha do `index.html`, na tag `<html>`:
+
+- `data-theme="light"` deixa a página sempre clara, mesmo em celular no modo escuro. Sem ele, a página acompanha o celular.
+- `data-faixas="claras"` deixa as faixas da Agenda e do Onde fica em tom de areia. Sem ele, as duas ficam escuras.
+
+O rodapé e a foto ampliada são sempre escuros.
+
 ## Domínio
 
 O site responde em `https://ecoespacoelazer.com.br/`. O domínio está ligado em Settings > Pages > Custom domain, com "Enforce HTTPS" marcado. No DNS do domínio, quatro registros A apontam para o GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153 e 185.199.111.153) e o `www` é um CNAME para `renatozamboni.github.io`.
