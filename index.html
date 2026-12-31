@@ -7,6 +7,16 @@
 <meta name="description" content="Espaço para festas com jardim tropical na Casa Verde Alta, Zona Norte de SP. Até 150 convidados. Fim de semana a partir de R$ 1.300; segunda a quinta, R$ 650.">
 <link rel="canonical" href="https://ecoespacoelazer.com.br/">
 <meta name="theme-color" content="#f6f3ee">
+<script>
+// Modo claro ou escuro: a página abre no modo da tag <html> (claro). Se a pessoa escolheu outro no botão do topo, ele entra aqui, antes de a página aparecer.
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem("eco-tema"); } catch (e) {}
+  if (t !== "dark" && t !== "light") t = d.getAttribute("data-theme") || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  d.setAttribute("data-theme", t);
+  if (t === "dark") { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", "#121512"); }
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Eco Espaço & Lazer · Clima de chácara sem pegar estrada">
@@ -44,23 +54,26 @@
 </script>
 <style>
 /* Layout: papel claro e carvão, com o verde só nas plantas das fotos. Abertura com foto em arco, latão das luzes do varal como acento. Celular primeiro, com barra fixa de WhatsApp.
-   O fundo se escolhe no <html>: data-theme="light" deixa a página sempre clara, mesmo em celular no modo escuro (sem ele, a página acompanha o celular);
-   data-faixas="claras" deixa a Agenda e o Onde fica em tom de areia (sem ele, as duas faixas ficam escuras). O rodapé e a foto ampliada são sempre escuros. */
+   O fundo se escolhe no <html>: data-theme="light" faz a página abrir clara, mesmo em celular no modo escuro (sem ele, ela abre acompanhando o celular).
+   Quem prefere o escuro troca no botão do topo, e a escolha fica guardada no navegador da pessoa.
+   data-faixas="claras" deixa a Agenda e o Onde fica em tom de areia (sem ele, as duas faixas ficam mais escuras que o resto). O rodapé e a foto ampliada são sempre escuros. */
 :root {
   --paper: #f6f3ee;         /* fundo */
   --card: #ffffff;
   --ink: #1e2320;           /* carvão, texto e botões */
-  --ink-2: #5b605a;         /* texto secundário */
-  --line: #e4dfd6;
-  --brass: #b5832c;         /* luzes do varal, detalhes */
-  --brass-ink: #86601b;     /* latão legível em texto pequeno */
+  --ink-2: #414641;         /* texto secundário: contraste de pelo menos 7 para 1 em qualquer fundo claro da página */
+  --line: #d9d2c5;          /* fios e bordas de cartão */
+  --line-2: #7e837b;        /* contorno de campos e de botões vazados: pelo menos 3 para 1 */
+  --brass: #b5832c;         /* luzes do varal, detalhes (não usar em texto) */
+  --brass-ink: #5f410d;     /* dourado escuro para texto pequeno: pelo menos 7 para 1 */
+  --brass-tit: #6f4d11;     /* dourado dos títulos grandes: pelo menos 6 para 1 */
   --leaf: #355a4b;          /* verde discreto, só em ícones */
   --night: #1b201d;         /* faixa escura */
   --sand: #ede6d9;          /* faixa clara, quando as faixas não são escuras */
   --on-night: #f2eee7;
   --on-night-2: #bdb8ae;
   --wa: #1fa855;           /* verde do ícone do WhatsApp */
-  --wa-btn: #147f42;       /* fundo dos botões de WhatsApp: verde mais fechado para o texto branco ter contraste */
+  --wa-btn: #0e6634;       /* fundo dos botões de WhatsApp: verde fechado para a letra branca ter contraste de 7 para 1 */
   --wa-btn-ink: #ffffff;
   --shadow: 0 22px 44px -26px rgba(30, 35, 32, .55);
 
@@ -71,15 +84,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #a9a79f; --line: #2c312d;
-    --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --sand: #1f2420; --on-night: #f2eee7; --on-night-2: #b3aea4;
+    --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #b3b1a9; --line: #333933; --line-2: #737973;
+    --brass: #d9a64b; --brass-ink: #e2b663; --brass-tit: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --sand: #1f2420; --on-night: #f2eee7; --on-night-2: #b3aea4;
     --wa: #25c264; --wa-btn: #25c264; --wa-btn-ink: #0b1a10; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #a9a79f; --line: #2c312d;
-  --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --sand: #1f2420; --on-night: #f2eee7; --on-night-2: #b3aea4;
+  --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #b3b1a9; --line: #333933; --line-2: #737973;
+  --brass: #d9a64b; --brass-ink: #e2b663; --brass-tit: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --sand: #1f2420; --on-night: #f2eee7; --on-night-2: #b3aea4;
   --wa: #25c264; --wa-btn: #25c264; --wa-btn-ink: #0b1a10; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
   color-scheme: dark;
 }
@@ -103,16 +116,16 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 h1, h2 { font-family: var(--f-display); font-weight: 400; line-height: 1.04; letter-spacing: -.01em; }
 h2 { font-size: clamp(2rem, 5.2vw, 3.2rem); }
 h3 { font-family: var(--f-body); font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
-h1 em, h2 em { font-style: italic; color: var(--brass-ink); }
+h1 em, h2 em { font-style: italic; color: var(--brass-tit); }
 p { margin: 0; }
-:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--brass-ink); outline-offset: 3px; border-radius: 6px; }
 
 .wrap {
   max-width: var(--wrap); margin: 0 auto;
   padding-left: max(18px, env(safe-area-inset-left, 0px));
   padding-right: max(18px, env(safe-area-inset-right, 0px));
 }
-.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-ink); }
+.eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-ink); }
 .lede { color: var(--ink-2); font-size: clamp(1.06rem, 1.6vw, 1.2rem); max-width: 58ch; }
 .section { padding-block: clamp(56px, 9vw, 104px); }
 .section-head { display: grid; gap: 12px; margin-bottom: clamp(28px, 4vw, 44px); max-width: 720px; }
@@ -149,7 +162,16 @@ p { margin: 0; }
 .nav { display: flex; gap: 24px; font-weight: 600; font-size: .95rem; }
 .nav a { text-decoration: none; color: var(--ink-2); }
 .nav a:hover { color: var(--ink); }
-.topbar .btn { min-height: 42px; padding: 0 16px; font-size: .92rem; }
+.topbar .btn { min-height: 44px; padding: 0 16px; font-size: .95rem; }
+/* Botão de modo claro e escuro: mostra a lua no claro e o sol no escuro */
+.tema-btn {
+  width: 44px; height: 44px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid var(--line-2);
+  background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+}
+.tema-btn svg { width: 20px; height: 20px; }
+.tema-btn .i-sol, :root[data-theme="dark"] .tema-btn .i-lua { display: none; }
+:root[data-theme="dark"] .tema-btn .i-sol { display: block; }
+@media (hover: hover) { .tema-btn:hover { border-color: var(--ink); } }
 @media (max-width: 940px) { .nav { display: none; } }
 @media (max-width: 560px) { .topbar .btn { display: none; } }
 
@@ -158,9 +180,15 @@ p { margin: 0; }
 .hero-copy { display: grid; gap: 22px; min-width: 0; }
 .hero h1 { font-size: clamp(2.6rem, 7.4vw, 4.9rem); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.trust { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .95rem; color: var(--ink-2); }
+.trust { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 1rem; color: var(--ink-2); }
 .trust b { color: var(--ink); }
-.hero-price { display: none; }
+/* Preço de entrada logo abaixo do título, em caixa: letra preta, número grande */
+.hero-price { display: grid; max-width: 440px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px; }
+.hero-price > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 9px 14px 10px; }
+.hero-price > span + span { border-top: 1px solid var(--line); }
+.hero-price .q { font-weight: 700; font-size: 1rem; }
+.hero-price .v { font-size: .95rem; color: var(--ink-2); white-space: nowrap; margin-left: auto; }
+.hero-price .v b { font: 400 1.5rem/1.1 var(--f-display); color: var(--ink); margin-left: 3px; font-variant-numeric: tabular-nums; }
 .hero-photos { position: relative; min-width: 0; }
 .hero-photos .main img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: 220px 220px var(--radius) var(--radius); box-shadow: var(--shadow); }
 .hero-photos .main { width: 88%; margin-left: auto; }
@@ -169,17 +197,23 @@ p { margin: 0; }
   background: var(--card); padding: 8px 8px 10px; border-radius: 12px; box-shadow: var(--shadow); transform: rotate(-3deg);
 }
 .hero-photos .inset img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: 7px; }
-.hero-photos .inset figcaption { font-size: .82rem; font-weight: 600; padding: 7px 4px 0; color: var(--ink-2); }
+.hero-photos .inset figcaption { font-size: .9rem; font-weight: 600; padding: 7px 4px 0; color: var(--ink-2); }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-photos { order: -1; }
   .hero-photos .main { width: 100%; }
-  .hero-photos .main img { aspect-ratio: 5 / 4; border-radius: var(--radius); }
+  .hero-photos .main img { aspect-ratio: 8 / 5; border-radius: var(--radius); } /* foto mais baixa: o preço aparece sem rolar */
   .hero-photos .inset { display: none; }
-  /* No celular, o preço sobe para logo abaixo do título e sai da lista do fim */
-  .hero-price { display: grid; gap: 2px; margin-top: -8px; font-size: .98rem; line-height: 1.4; color: var(--ink-2); }
-  .hero-price b { color: var(--ink); }
-  .trust .t-preco { display: none; }
+  .hero-price { margin-top: -6px; max-width: none; }
+  .hero .eyebrow { letter-spacing: .08em; } /* o bairro numa linha só */
+}
+/* Em celular estreito, a caixa de preço aperta um pouco para cada linha caber inteira */
+@media (max-width: 350px) {
+  .hero .eyebrow { letter-spacing: .02em; }
+  .hero-price > span { padding-inline: 11px; }
+  .hero-price .q { font-size: .92rem; }
+  .hero-price .v { font-size: .85rem; }
+  .hero-price .v b { font-size: 1.3rem; }
 }
 /* Em celular estreito, o título um pouco menor cabe em duas linhas e o preço aparece sem rolar */
 @media (max-width: 374px) { .hero h1 { font-size: 10.9vw; } }
@@ -196,17 +230,17 @@ p { margin: 0; }
 }
 @keyframes twinkle { 50% { opacity: .45; } }
 
-/* Preços */
+/* Preços: onde tem preço, a caixa tem contorno preto (capa, tabela e Agenda) */
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.price { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 22px; display: grid; gap: 4px; align-content: start; }
+.price { background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 24px 24px 22px; display: grid; gap: 4px; align-content: start; }
 .price .who { font-weight: 700; font-size: 1.02rem; }
-.price .from { font-size: .85rem; color: var(--ink-2); margin-top: 10px; }
+.price .from { font-size: .95rem; color: var(--ink-2); margin-top: 10px; }
 .price .val { font: 400 clamp(2.3rem, 5vw, 2.9rem)/1 var(--f-display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .price .val small { font-size: .5em; vertical-align: .55em; margin-right: 3px; }
-.price .when { font-size: .9rem; color: var(--ink-2); margin-top: 6px; }
-.price .wk { font-size: .95rem; color: var(--ink-2); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-.price .wk b { color: var(--ink); }
-.price-notes { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: .97rem; color: var(--ink-2); }
+.price .when { font-size: .95rem; color: var(--ink-2); margin-top: 6px; }
+.price .wk { font-size: 1rem; color: var(--ink-2); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.price .wk b { color: var(--ink); font-size: 1.1rem; white-space: nowrap; }
+.price-notes { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: 1rem; color: var(--ink-2); }
 .price-notes li { padding-left: 18px; position: relative; }
 .price-notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
 .price-notes b { color: var(--ink); }
@@ -228,8 +262,10 @@ p { margin: 0; }
 .night h2 em { color: var(--brass); }
 /* Com data-faixas="claras" no <html>, a Agenda e o Onde fica deixam de ser escuros. O escuro fica só no rodapé e na foto ampliada. */
 :root[data-faixas="claras"] .night { --night: var(--sand); --on-night: var(--ink); --on-night-2: var(--ink-2); }
-:root[data-faixas="claras"] .night .eyebrow, :root[data-faixas="claras"] .night h2 em, :root[data-faixas="claras"] .season .offer b { color: var(--brass-ink); }
-:root[data-faixas="claras"] .season-offer { border-color: var(--line); background: var(--card); }
+:root[data-faixas="claras"] .night .eyebrow { color: var(--brass-ink); }
+:root[data-faixas="claras"] .night h2 em { color: var(--brass-tit); }
+:root[data-faixas="claras"] .season .offer b { color: var(--ink); }
+:root[data-faixas="claras"] .season-offer { border: 1.5px solid var(--ink); background: var(--card); }
 :root[data-faixas="claras"] .night .btn-brass { background: var(--ink); color: var(--paper); }
 :root[data-faixas="claras"] .night .btn-brass svg { color: var(--wa); }
 :root[data-faixas="claras"] .night .btn-ghost-night { border-color: var(--ink); }
@@ -242,7 +278,7 @@ p { margin: 0; }
 .dates span { font-size: .8rem; color: var(--on-night-2); margin-top: 4px; }
 .season-offer { display: grid; gap: 22px; justify-items: start; padding: clamp(22px, 3vw, 30px); border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); }
 .season .offer { color: var(--on-night); font-size: 1.05rem; display: grid; gap: 16px; }
-.season .offer b { font: 400 1.6rem/1 var(--f-display); color: var(--brass); }
+.season .offer b { font: 400 1.9rem/1 var(--f-display); color: var(--brass); font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) { .season .wrap { grid-template-columns: 1fr; } }
 
 /* Passeio pela casa: uma galeria só, de arrastar para o lado. Cada foto aparece uma vez, na ordem jardim, salão e churrasqueira, noite e apoio. */
@@ -252,7 +288,7 @@ p { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px;
-  border: 1.5px solid var(--line); background: var(--card); color: var(--ink-2);
+  border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink);
   font: 600 .95rem/1 var(--f-body); text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
 .chip[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -281,18 +317,18 @@ p { margin: 0; }
 .shot-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .shot-cap { display: grid; gap: 2px; padding: 0 2px; }
 .shot-cap b { font-size: 1.02rem; line-height: 1.3; }
-.shot-cap span { font-size: .92rem; line-height: 1.45; color: var(--ink-2); }
+.shot-cap span { font-size: .97rem; line-height: 1.45; color: var(--ink-2); }
 .shot-cta .cta-card {
   aspect-ratio: 3 / 4; min-height: 300px; padding: 18px; border-radius: var(--radius); border: 1.5px dashed var(--line); background: var(--card);
   display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center;
 }
 .shot-cta h3 { font: 400 1.7rem/1.1 var(--f-display); }
-.shot-cta p { color: var(--ink-2); font-size: .95rem; }
+.shot-cta p { color: var(--ink-2); font-size: 1rem; }
 .shot-cta .btn { padding: 0 18px; font-size: .98rem; }
 .reel-meta { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
 .reel-bar { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .reel-bar i { display: block; width: 20%; height: 100%; border-radius: 3px; background: var(--ink); }
-.reel-count { min-width: 4.4em; text-align: right; font-size: .9rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.reel-count { min-width: 4.4em; text-align: right; font-size: .95rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) { .reel-count { display: none; } }
 
 /* História */
@@ -300,7 +336,7 @@ p { margin: 0; }
 .story .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .story-photos { position: relative; padding-bottom: 36px; }
 .story-photos .then { width: 78%; border-radius: 6px; box-shadow: var(--shadow); border: 8px solid #fff; transform: rotate(-2.5deg); }
-.story-photos .then-cap { position: absolute; left: 10px; top: -14px; z-index: 1; background: var(--ink); color: var(--paper); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; border-radius: 4px; transform: rotate(-2.5deg); }
+.story-photos .then-cap { position: absolute; left: 10px; top: -14px; z-index: 1; background: var(--ink); color: var(--paper); font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 4px; transform: rotate(-2.5deg); }
 .story-photos .now { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 6px solid var(--card); box-shadow: var(--shadow); }
 .story-text { display: grid; gap: 16px; }
 .story-text p { color: var(--ink-2); max-width: 58ch; }
@@ -322,13 +358,13 @@ p { margin: 0; }
 .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .checks li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
 .checks svg { width: 20px; height: 20px; color: var(--leaf); margin-top: 4px; }
-.checks small { display: block; color: var(--ink-2); font-size: .92rem; }
+.checks small { display: block; color: var(--ink-2); font-size: .97rem; }
 @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
 
 /* Como funciona */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
 .steps li { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 2px solid var(--ink); }
-.steps li::before { counter-increment: step; content: "Passo " counter(step); font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-ink); }
+.steps li::before { counter-increment: step; content: "Passo " counter(step); font-size: .875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-ink); }
 .steps p { color: var(--ink-2); }
 @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
 
@@ -339,16 +375,17 @@ p { margin: 0; }
 form.qf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field { display: grid; gap: 6px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
-.field label { font-weight: 700; font-size: .95rem; }
+.field label { font-weight: 700; font-size: 1rem; }
 .field input, .field select, .field textarea {
   font: 500 1rem/1.4 var(--f-body); color: var(--ink); background: var(--paper);
-  border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; width: 100%; min-height: 50px;
+  border: 2px solid var(--line-2); border-radius: 12px; padding: 13px 14px; width: 100%; min-height: 50px;
 }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+.field ::placeholder { color: var(--ink-2); opacity: 1; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); } /* campo em uso: contorno preto e mais grosso */
 .field textarea { min-height: 88px; resize: vertical; }
 .qf .btn { grid-column: 1 / -1; }
-.qf .fine { grid-column: 1 / -1; font-size: .9rem; color: var(--ink-2); }
-.estimate { grid-column: 1 / -1; font-size: .98rem; background: var(--paper); border: 1.5px solid transparent; border-radius: 12px; padding: 12px 14px; }
+.qf .fine { grid-column: 1 / -1; font-size: .95rem; color: var(--ink-2); }
+.estimate { grid-column: 1 / -1; font-size: 1rem; background: var(--paper); border: 1.5px solid transparent; border-radius: 12px; padding: 12px 14px; }
 .estimate.alerta { border-color: var(--brass); font-weight: 600; }
 @media (max-width: 860px) { .quote .wrap { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { form.qf { grid-template-columns: 1fr; } }
@@ -358,7 +395,7 @@ form.qf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
 .faq summary { cursor: pointer; list-style: none; padding: 17px 0; font-weight: 700; font-size: 1.04rem; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 400 1.6rem/1 var(--f-display); color: var(--brass-ink); transition: transform .2s ease; }
+.faq summary::after { content: "+"; font: 600 1.6rem/1 var(--f-body); color: var(--ink); transition: transform .2s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 0 18px; color: var(--ink-2); max-width: 66ch; }
 
@@ -368,13 +405,13 @@ form.qf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .where address { font-style: normal; font-size: 1.18rem; line-height: 1.5; }
 .contact-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
 .contact-list li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
-.contact-list span { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--on-night-2); min-width: 92px; }
+.contact-list span { font-size: .875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-2); min-width: 96px; }
 .contact-list a { font-weight: 600; text-underline-offset: 4px; text-decoration-color: var(--brass); overflow-wrap: anywhere; }
 .where-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .where figure img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; border-radius: var(--radius); }
 @media (max-width: 860px) { .where .wrap { grid-template-columns: 1fr; } .where figure img { aspect-ratio: 4 / 3; } }
 
-footer { background: var(--night); color: var(--on-night-2); border-top: 1px solid rgba(255,255,255,.08); font-size: .9rem; }
+footer { background: var(--night); color: var(--on-night-2); border-top: 1px solid rgba(255,255,255,.08); font-size: .95rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-block: 24px; }
 
 /* Barra fixa no celular e botão flutuante no computador */
@@ -407,7 +444,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .lightbox img { width: min(100vw - 32px, 1100px, min(80vh, 1200px) * var(--r, .75)); max-height: none; aspect-ratio: var(--r, .75); object-fit: cover; }
 }
 .lightbox figcaption { color: #ece8e1; font-weight: 600; text-align: center; display: grid; gap: 2px; }
-.lightbox figcaption small { font-size: .85rem; font-weight: 600; color: #bdb8ae; font-variant-numeric: tabular-nums; }
+.lightbox figcaption small { font-size: .9rem; font-weight: 600; color: #bdb8ae; font-variant-numeric: tabular-nums; }
 .lb-open { overflow: hidden; overscroll-behavior: none; }
 .lb-btn { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; cursor: pointer; display: grid; place-items: center; }
 .lb-close { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); }
@@ -430,6 +467,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-2.03 0-4-.55-5.73-1.58l-.41-.24-3.96 1.04 1.06-3.86-.27-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.6 4.77 10.6 10.63 0 5.86-4.74 10.62-10.6 10.62Zm5.83-7.96c-.32-.16-1.9-.94-2.19-1.04-.3-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.08 1.3 3.3.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.81.67.76.24 1.46.2 2 .12.61-.09 1.9-.78 2.16-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37Z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.69 14.33A9 9 0 1 1 9.67 3.31a8.2 8.2 0 0 0 11.02 11.02Z"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
   <symbol id="i-palm" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M33 58c1-13 0-25-2-35"/><path d="M31 23c-6-6-15-6-21-1"/><path d="M31 23c-3-8-10-13-18-13"/><path d="M31 23c2-8 8-14 17-14"/><path d="M31 23c6-4 16-3 22 4"/><path d="M31 23c1 6-2 13-8 17"/><path d="M31 23c4 4 6 10 5 16"/></g></symbol>
 </svg>
 
@@ -446,6 +485,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <a href="#duvidas">Dúvidas</a>
       <a href="#onde-fica">Onde fica</a>
     </nav>
+    <button class="tema-btn" id="tema" type="button" hidden aria-label="Mudar para o modo escuro" title="Modo escuro"><svg class="i-lua" aria-hidden="true"><use href="#i-lua"/></svg><svg class="i-sol" aria-hidden="true"><use href="#i-sol"/></svg></button>
     <a class="btn btn-ink" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero saber mais." href="https://wa.me/5511950622563" target="_blank" rel="noopener">
       <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
     </a>
@@ -458,7 +498,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="hero-copy">
         <span class="eyebrow">Casa Verde Alta · Zona Norte de SP</span>
         <h1>Clima de chácara, <em>sem pegar estrada.</em></h1>
-        <p class="hero-price"><span>Fins de semana a partir de <b>R$&nbsp;1.300</b></span><span>Segunda a quinta a partir de <b>R$&nbsp;650</b></span></p>
+        <p class="hero-price"><span><span class="q">Fins de semana</span> <span class="v">a partir de <b>R$&nbsp;1.300</b></span></span><span><span class="q">Segunda a quinta</span> <span class="v">a partir de <b>R$&nbsp;650</b></span></span></p>
         <p class="lede">Um quintal tropical escondido no bairro, com palmeira, jardim, salão coberto e churrasqueira com forno a lenha. Para festas de até 150 convidados, perto de casa.</p>
         <div class="hero-ctas">
           <a class="btn btn-wa" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero agendar uma visita." href="https://wa.me/5511950622563" target="_blank" rel="noopener">
@@ -467,8 +507,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <a class="btn btn-line" href="#precos">Ver preços</a>
         </div>
         <ul class="trust">
-          <li class="t-preco">Fins de semana a partir de <b>R$&nbsp;1.300</b></li>
-          <li class="t-preco">Segunda a quinta a partir de <b>R$&nbsp;650</b></li>
           <li><b>Até 150</b> convidados</li>
           <li>Área <b>coberta</b> e ao ar livre</li>
           <li>Festas <b>desde 2006</b></li>
@@ -944,6 +982,24 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     var a = document.createElement("a"); a.href = waUrl(msg); a.target = "_blank"; a.rel = "noopener";
     document.body.appendChild(a); a.click(); a.remove();
   });
+
+  // Modo claro e escuro: o botão do topo troca o tema, e a escolha fica guardada no navegador da pessoa
+  var raiz = document.documentElement, temaBtn = document.getElementById("tema"), metaCor = document.querySelector('meta[name="theme-color"]');
+  function pintarTema() {
+    var escuro = raiz.getAttribute("data-theme") === "dark";
+    temaBtn.setAttribute("aria-label", escuro ? "Mudar para o modo claro" : "Mudar para o modo escuro");
+    temaBtn.title = escuro ? "Modo claro" : "Modo escuro";
+    if (metaCor) metaCor.setAttribute("content", escuro ? "#121512" : "#f6f3ee");
+  }
+  if (temaBtn) {
+    temaBtn.hidden = false; pintarTema();
+    temaBtn.addEventListener("click", function () {
+      var novo = raiz.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      raiz.setAttribute("data-theme", novo);
+      try { localStorage.setItem("eco-tema", novo); } catch (e) {}
+      pintarTema();
+    });
+  }
 
   // Passeio pela casa: botões de ambiente, setas, barra de progresso e as próximas fotos já carregadas antes de aparecerem
   var reel = document.getElementById("reel"), shots = [].slice.call(reel.querySelectorAll(".shot[data-g]")), todas = [].slice.call(reel.querySelectorAll(".shot"));
