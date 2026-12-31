@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light" data-faixas="claras">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,7 +43,9 @@
 }
 </script>
 <style>
-/* Layout: papel claro e carvão, com o verde só nas plantas das fotos. Abertura com foto em arco, faixas escuras só para a agenda do ano e o endereço, latão das luzes do varal como acento. Celular primeiro, com barra fixa de WhatsApp. */
+/* Layout: papel claro e carvão, com o verde só nas plantas das fotos. Abertura com foto em arco, latão das luzes do varal como acento. Celular primeiro, com barra fixa de WhatsApp.
+   O fundo se escolhe no <html>: data-theme="light" deixa a página sempre clara, mesmo em celular no modo escuro (sem ele, a página acompanha o celular);
+   data-faixas="claras" deixa a Agenda e o Onde fica em tom de areia (sem ele, as duas faixas ficam escuras). O rodapé e a foto ampliada são sempre escuros. */
 :root {
   --paper: #f6f3ee;         /* fundo */
   --card: #ffffff;
@@ -54,6 +56,7 @@
   --brass-ink: #86601b;     /* latão legível em texto pequeno */
   --leaf: #355a4b;          /* verde discreto, só em ícones */
   --night: #1b201d;         /* faixa escura */
+  --sand: #ede6d9;          /* faixa clara, quando as faixas não são escuras */
   --on-night: #f2eee7;
   --on-night-2: #bdb8ae;
   --wa: #1fa855;           /* verde do ícone do WhatsApp */
@@ -69,17 +72,19 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #a9a79f; --line: #2c312d;
-    --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --on-night: #f2eee7; --on-night-2: #b3aea4;
+    --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --sand: #1f2420; --on-night: #f2eee7; --on-night-2: #b3aea4;
     --wa: #25c264; --wa-btn: #25c264; --wa-btn-ink: #0b1a10; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121512; --card: #1a1e1b; --ink: #ece8e1; --ink-2: #a9a79f; --line: #2c312d;
-  --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --on-night: #f2eee7; --on-night-2: #b3aea4;
+  --brass: #d9a64b; --brass-ink: #e2b663; --leaf: #8fbfa9; --night: #0b0d0b; --sand: #1f2420; --on-night: #f2eee7; --on-night-2: #b3aea4;
   --wa: #25c264; --wa-btn: #25c264; --wa-btn-ink: #0b1a10; --shadow: 0 22px 44px -26px rgba(0,0,0,.8);
   color-scheme: dark;
 }
+/* Página sempre clara: o navegador não escurece por conta própria */
+:root[data-theme="light"] { color-scheme: light; color-scheme: only light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
@@ -133,7 +138,7 @@ p { margin: 0; }
 /* Cabeçalho */
 .topbar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  background: var(--paper); background: color-mix(in srgb, var(--paper) 92%, transparent);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -205,6 +210,7 @@ p { margin: 0; }
 .price-notes li { padding-left: 18px; position: relative; }
 .price-notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); }
 .price-notes b { color: var(--ink); }
+.price-notes .wide { grid-column: 1 / -1; }
 .prices-cta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 @media (max-width: 760px) {
   .prices { grid-template-columns: 1fr; gap: 10px; }
@@ -220,31 +226,74 @@ p { margin: 0; }
 .night .lights { color: var(--on-night-2); }
 .night .eyebrow { color: var(--brass); }
 .night h2 em { color: var(--brass); }
-.season .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(44px, 7vw, 88px); }
+/* Com data-faixas="claras" no <html>, a Agenda e o Onde fica deixam de ser escuros. O escuro fica só no rodapé e na foto ampliada. */
+:root[data-faixas="claras"] .night { --night: var(--sand); --on-night: var(--ink); --on-night-2: var(--ink-2); }
+:root[data-faixas="claras"] .night .eyebrow, :root[data-faixas="claras"] .night h2 em, :root[data-faixas="claras"] .season .offer b { color: var(--brass-ink); }
+:root[data-faixas="claras"] .season-offer { border-color: var(--line); background: var(--card); }
+:root[data-faixas="claras"] .night .btn-brass { background: var(--ink); color: var(--paper); }
+:root[data-faixas="claras"] .night .btn-brass svg { color: var(--wa); }
+:root[data-faixas="claras"] .night .btn-ghost-night { border-color: var(--ink); }
+.season .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(24px, 5vw, 64px); align-items: center; padding-block: clamp(44px, 7vw, 88px); }
 .season h2 { margin: 12px 0 16px; }
 .season p { color: var(--on-night-2); max-width: 56ch; }
 .dates { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; padding: 0; list-style: none; }
 .dates li { display: grid; justify-items: center; min-width: 96px; padding: 12px 14px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; }
 .dates b { font: 400 2.2rem/1 var(--f-display); color: var(--brass); }
 .dates span { font-size: .8rem; color: var(--on-night-2); margin-top: 4px; }
-.season .offer { color: var(--on-night); font-size: 1.05rem; margin: 16px 0 22px; display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.season-offer { display: grid; gap: 22px; justify-items: start; padding: clamp(22px, 3vw, 30px); border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); }
+.season .offer { color: var(--on-night); font-size: 1.05rem; display: grid; gap: 16px; }
 .season .offer b { font: 400 1.6rem/1 var(--f-display); color: var(--brass); }
-.season-photo img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: var(--radius); }
-.season .note { font-size: .92rem; margin-top: 16px; }
 @media (max-width: 860px) { .season .wrap { grid-template-columns: 1fr; } }
 
-/* Passeio pela casa */
-.tour { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 72px); counter-reset: stop; }
-.stop { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(18px, 4vw, 56px); align-items: center; }
-.stop:nth-child(even) .stop-photo { order: 2; }
-.stop-photo { border-radius: var(--radius); overflow: hidden; background: var(--line); }
-.stop-photo button { all: unset; display: block; cursor: zoom-in; width: 100%; }
-.stop-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.stop-text { display: grid; gap: 10px; min-width: 0; }
-.stop-text::before { counter-increment: stop; content: "Parada " counter(stop) " de 6"; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brass-ink); }
-.stop-text h3 { font: 400 clamp(1.7rem, 3.4vw, 2.3rem)/1.08 var(--f-display); }
-.stop-text p { color: var(--ink-2); max-width: 46ch; }
-@media (max-width: 760px) { .stop { grid-template-columns: 1fr; } .stop:nth-child(even) .stop-photo { order: 0; } }
+/* Passeio pela casa: uma galeria só, de arrastar para o lado. Cada foto aparece uma vez, na ordem jardim, salão e churrasqueira, noite e apoio. */
+.so-mouse { display: none; }
+#passeio .section-head { margin-bottom: 20px; }
+.reel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink-2);
+  font: 600 .95rem/1 var(--f-body); text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+.chip[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.reel-arrows { display: none; gap: 8px; }
+.reel-btn { width: 44px; height: 44px; padding: 0 0 3px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 400 1.5rem/1 var(--f-body); cursor: pointer; display: grid; place-items: center; }
+.reel-btn:disabled { opacity: .28; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .reel-arrows { display: flex; }
+  .so-toque { display: none; }
+  .so-mouse { display: inline; }
+}
+.reel {
+  --edge: max(18px, calc(50% - var(--wrap) / 2 + 18px)); /* a primeira foto alinha com o texto da página */
+  list-style: none; margin: 0; display: flex; gap: 12px; position: relative;
+  padding: 2px var(--edge) 4px; scroll-padding-inline: var(--edge);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.reel::-webkit-scrollbar { display: none; }
+.reel::after { content: ""; flex: 0 0 1px; margin-left: -12px; } /* segura o respiro do fim da fila */
+.shot { flex: 0 0 auto; width: min(76vw, 300px); scroll-snap-align: start; display: grid; gap: 10px; align-content: start; }
+@media (min-width: 700px) { .shot { width: 250px; } }
+@media (min-width: 1180px) { .shot { width: 267px; } } /* quatro fotos inteiras na largura do texto, e a quinta aparecendo */
+.shot-photo { all: unset; display: block; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; background: var(--line); }
+.shot-photo:focus-visible { outline: 3px solid var(--brass); outline-offset: -3px; }
+.shot-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.shot-cap { display: grid; gap: 2px; padding: 0 2px; }
+.shot-cap b { font-size: 1.02rem; line-height: 1.3; }
+.shot-cap span { font-size: .92rem; line-height: 1.45; color: var(--ink-2); }
+.shot-cta .cta-card {
+  aspect-ratio: 3 / 4; min-height: 300px; padding: 18px; border-radius: var(--radius); border: 1.5px dashed var(--line); background: var(--card);
+  display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center;
+}
+.shot-cta h3 { font: 400 1.7rem/1.1 var(--f-display); }
+.shot-cta p { color: var(--ink-2); font-size: .95rem; }
+.shot-cta .btn { padding: 0 18px; font-size: .98rem; }
+.reel-meta { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.reel-bar { flex: 1; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.reel-bar i { display: block; width: 20%; height: 100%; border-radius: 3px; background: var(--ink); }
+.reel-count { min-width: 4.4em; text-align: right; font-size: .9rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .reel-count { display: none; } }
 
 /* História */
 .story { background: var(--card); border-block: 1px solid var(--line); }
@@ -304,13 +353,6 @@ form.qf { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 860px) { .quote .wrap { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { form.qf { grid-template-columns: 1fr; } }
 
-/* Galeria */
-.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.gallery button { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; min-width: 0; background: var(--line); }
-.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
-.gallery-night { margin: 34px 0 16px; }
-
 /* Dúvidas */
 .faq { display: grid; gap: 8px; max-width: 840px; }
 .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
@@ -339,7 +381,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 .mbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: none; gap: 10px;
   padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-  background: color-mix(in srgb, var(--paper) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: var(--paper); background: color-mix(in srgb, var(--paper) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
 }
 .mbar .btn { flex: 1; min-height: 50px; padding: 0 12px; font-size: .98rem; }
@@ -357,14 +399,25 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 }
 
 /* Visualizador de fotos */
-.lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(10, 12, 10, .94); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.lightbox { position: fixed; inset: 0; z-index: 90; background: #0b0d0b; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .lightbox figure { display: grid; gap: 12px; justify-items: center; max-width: min(1100px, 100%); }
-.lightbox img { max-height: 80vh; width: auto; border-radius: 8px; }
-.lightbox figcaption { color: #ece8e1; font-weight: 600; text-align: center; }
+.lightbox img { max-height: 80vh; width: auto; border-radius: 8px; background: #1b201d; }
+/* A caixa da foto tem sempre o mesmo tamanho: a miniatura aparece na hora e a foto grande entra por cima, sem pulo */
+@supports (width: min(1px, 2px)) {
+  .lightbox img { width: min(100vw - 32px, 1100px, min(80vh, 1200px) * var(--r, .75)); max-height: none; aspect-ratio: var(--r, .75); object-fit: cover; }
+}
+.lightbox figcaption { color: #ece8e1; font-weight: 600; text-align: center; display: grid; gap: 2px; }
+.lightbox figcaption small { font-size: .85rem; font-weight: 600; color: #bdb8ae; font-variant-numeric: tabular-nums; }
+.lb-open { overflow: hidden; overscroll-behavior: none; }
 .lb-btn { position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0; width: 48px; height: 48px; border-radius: 50%; font-size: 1.6rem; cursor: pointer; display: grid; place-items: center; }
 .lb-close { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); }
 .lb-prev { left: calc(10px + env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); }
 .lb-next { right: calc(10px + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); }
+/* No celular as setas descem para os cantos de baixo, para não cobrir a foto: ali o normal é arrastar */
+@media (max-width: 760px) {
+  .lb-prev, .lb-next { top: auto; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: none; }
+  .lightbox figcaption { min-height: 3.2em; padding: 0 56px; align-content: start; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -387,8 +440,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <b>Eco Espaço &amp; Lazer</b>
     </a>
     <nav class="nav" aria-label="Seções">
-      <a href="#precos">Preços</a>
       <a href="#passeio">A casa</a>
+      <a href="#precos">Preços</a>
       <a href="#historia">Nossa história</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#onde-fica">Onde fica</a>
@@ -434,7 +487,96 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <svg class="lights" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"></svg>
   </section>
 
-  <section class="section" id="precos" style="padding-top:clamp(32px,5vw,56px)">
+  <section class="section" id="passeio" style="padding-top:clamp(32px,5vw,56px)" aria-labelledby="t-casa">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Um passeio pela casa</span>
+        <h2 id="t-casa">Conheça cada canto <em>antes de visitar</em></h2>
+        <p class="lede"><span class="so-toque">Arraste para o lado e toque na foto para ampliar.</span><span class="so-mouse">Use as setas para passear pela casa e clique na foto para ampliar.</span></p>
+      </div>
+      <div class="reel-top">
+        <nav class="chips" aria-label="Ambientes da casa">
+          <a class="chip" href="#f-jardim" data-go="jardim" aria-current="true">Jardim</a>
+          <a class="chip" href="#f-salao" data-go="salao">Salão e churrasqueira</a>
+          <a class="chip" href="#f-noite" data-go="noite">À noite</a>
+          <a class="chip" href="#f-apoio" data-go="apoio">Apoio</a>
+        </nav>
+        <div class="reel-arrows">
+          <button class="reel-btn" type="button" data-dir="-1" aria-label="Fotos anteriores" disabled>‹</button>
+          <button class="reel-btn" type="button" data-dir="1" aria-label="Próximas fotos">›</button>
+        </div>
+      </div>
+    </div>
+    <ul class="reel" id="reel" tabindex="0" aria-label="Fotos da casa">
+      <li class="shot" id="f-jardim" data-g="jardim">
+        <button class="shot-photo" type="button" data-lb="img/patio-guarda-sol.jpg" data-cap="O pátio da palmeira"><picture><source type="image/webp" srcset="img/patio-guarda-sol-640.webp"><img src="img/patio-guarda-sol-640.jpg" alt="Pátio com palmeira, guarda-sol e mesas brancas" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O pátio da palmeira</b><span>O coração da casa: palmeira alta, bananeiras e mesas ao ar livre. É aqui que todo mundo tira foto.</span></div>
+      </li>
+      <li class="shot" data-g="jardim">
+        <button class="shot-photo" type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="O pátio visto da área coberta"><picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira, bananeiras e piso de pedra, visto da área coberta" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O pátio visto da área coberta</b><span>Palmeira, bananeiras e helicônias logo ali, mesmo para quem fica na sombra.</span></div>
+      </li>
+      <li class="shot" data-g="jardim">
+        <button class="shot-photo" type="button" data-lb="img/patio-area-relogios.jpg" data-cap="O lado do sol"><picture><source type="image/webp" srcset="img/patio-area-relogios-640.webp"><img src="img/patio-area-relogios-640.jpg" alt="Pátio com guarda-sol colorido, mesas e área coberta com parede de relógios" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O lado do sol</b><span>Guarda-sol, mesas no pátio e, logo atrás, a área coberta com a parede de relógios.</span></div>
+      </li>
+      <li class="shot" data-g="jardim">
+        <button class="shot-photo" type="button" data-lb="img/corredor-entrada.jpg" data-cap="A chegada pelo corredor verde"><picture><source type="image/webp" srcset="img/corredor-entrada-640.webp"><img src="img/corredor-entrada-640.jpg" alt="Corredor de entrada com cerca viva de um lado e plantas do outro" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>A chegada pelo corredor verde</b><span>Da rua, um corredor coberto entre a cerca viva e as plantas já avisa que a festa vai ser diferente.</span></div>
+      </li>
+      <li class="shot" id="f-salao" data-g="salao">
+        <button class="shot-photo" type="button" data-lb="img/salao-coberto.jpg" data-cap="O salão coberto"><picture><source type="image/webp" srcset="img/salao-coberto-640.webp"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com telhado aparente, vigas de madeira e mesas com toalha" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O salão coberto</b><span>Telha aparente, vigas de madeira e ventilador de teto. Se chover, a festa continua aqui, com o jardim logo ao lado.</span></div>
+      </li>
+      <li class="shot" data-g="salao">
+        <button class="shot-photo" type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><picture><source type="image/webp" srcset="img/area-gourmet-640.webp"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira de tijolo, forno a lenha, balcão de bar e buffet montado" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>Churrasqueira, forno a lenha e bar</b><span>Churrasqueira de tijolo, forno para pizza e balcão de bar em granito. O cheiro de churrasco chega antes do convite.</span></div>
+      </li>
+      <li class="shot" data-g="salao">
+        <button class="shot-photo" type="button" data-lb="img/churrasqueira-balcao.jpg" data-cap="O balcão do bar"><picture><source type="image/webp" srcset="img/churrasqueira-balcao-640.webp"><img src="img/churrasqueira-balcao-640.jpg" alt="Churrasqueira de tijolo e balcão curvo de granito, com luzes pendentes" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O balcão do bar</b><span>A churrasqueira e o balcão curvo de granito, com as luzes pendentes acesas.</span></div>
+      </li>
+      <li class="shot" id="f-noite" data-g="noite">
+        <button class="shot-photo" type="button" data-lb="img/palmeira-flores-roxas.jpg" data-cap="O jardim ao anoitecer"><picture><source type="image/webp" srcset="img/palmeira-flores-roxas-640.webp"><img src="img/palmeira-flores-roxas-640.jpg" alt="Palmeira e flores roxas do jardim sob o céu azul do anoitecer" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O jardim ao anoitecer</b><span>A palmeira e as flores do jardim no fim da tarde.</span></div>
+      </li>
+      <li class="shot" data-g="noite">
+        <button class="shot-photo" type="button" data-lb="img/patio-palmeira-noite.jpg" data-cap="O pátio com as luzes acesas"><picture><source type="image/webp" srcset="img/patio-palmeira-noite-640.webp"><img src="img/patio-palmeira-noite-640.jpg" alt="Pátio à noite, com a palmeira e o jardim iluminado" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>O pátio com as luzes acesas</b><span>Quando anoitece, as luzes do jardim acendem.</span></div>
+      </li>
+      <li class="shot" data-g="noite">
+        <button class="shot-photo" type="button" data-lb="img/corredor-iluminado.jpg" data-cap="A chegada à noite"><picture><source type="image/webp" srcset="img/corredor-iluminado-640.webp"><img src="img/corredor-iluminado-640.jpg" alt="Corredor de entrada coberto, com plantas dos dois lados e luzes no chão" loading="lazy" decoding="async" width="640" height="853"></picture></button>
+        <div class="shot-cap"><b>A chegada à noite</b><span>O corredor de entrada com as luzes do chão acesas.</span></div>
+      </li>
+      <li class="shot" id="f-apoio" data-g="apoio">
+        <button class="shot-photo" type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><picture><source type="image/webp" srcset="img/cozinha-apoio-640.webp"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira, pia e armários" loading="lazy" decoding="async" width="640" height="743"></picture></button>
+        <div class="shot-cap"><b>Cozinha de apoio</b><span>Fogão, geladeira e bancada para o seu buffet.</span></div>
+      </li>
+      <li class="shot" data-g="apoio">
+        <button class="shot-photo" type="button" data-lb="img/salao-apoio.jpg" data-cap="Salão de apoio"><picture><source type="image/webp" srcset="img/salao-apoio-640.webp"><img src="img/salao-apoio-640.jpg" alt="Salão de apoio azulejado com sofá e mesas" loading="lazy" decoding="async" width="640" height="725"></picture></button>
+        <div class="shot-cap"><b>Salão de apoio</b><span>Um salão fechado perto dos banheiros, com mesas e sofá.</span></div>
+      </li>
+      <li class="shot" data-g="apoio">
+        <button class="shot-photo" type="button" data-lb="img/sala-descanso.jpg" data-cap="Sala de descanso"><picture><source type="image/webp" srcset="img/sala-descanso-640.webp"><img src="img/sala-descanso-640.jpg" alt="Sala de descanso com sofás, mesa de centro e pôsteres de cinema" loading="lazy" decoding="async" width="800" height="682"></picture></button>
+        <div class="shot-cap"><b>Sala de descanso</b><span>Para quem precisa de um respiro no meio da festa.</span></div>
+      </li>
+      <li class="shot shot-cta">
+        <div class="cta-card">
+          <h3>Quer ver de perto?</h3>
+          <p>A visita é com hora marcada, pelo WhatsApp.</p>
+          <a class="btn btn-wa" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero agendar uma visita." href="https://wa.me/5511950622563" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar visita</a>
+        </div>
+      </li>
+    </ul>
+    <div class="wrap">
+      <div class="reel-meta" id="reel-meta" hidden>
+        <div class="reel-bar" aria-hidden="true"><i id="reel-bar"></i></div>
+        <span class="reel-count" id="reel-count" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="precos" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Preços</span>
@@ -451,6 +593,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <li><b>Sexta à noite:</b> a partir de R$&nbsp;1.200 (até 50 convidados).</li>
         <li><b>Feriados e Carnaval</b> seguem o valor de sábado e domingo. Vésperas de feriado e datas especiais têm valor diferenciado.</li>
         <li><b>Inclui</b> mesas, cadeiras, cozinha de apoio, churrasqueira e forno a lenha. A limpeza depois da festa e o gás ficam por conta de quem aluga.</li>
+        <li class="wide"><b>Buffet, decoração e outros serviços:</b> a gente organiza com fornecedores e combina o valor caso a caso, numa conversa.</li>
       </ul>
       <div class="prices-cta">
         <a class="btn btn-ink" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero saber o valor para a minha data." href="https://wa.me/5511950622563" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar minha data</a>
@@ -466,50 +609,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <span class="eyebrow">Agenda 2027</span>
         <h2 id="t-agenda">A sua festa de 2027, <em>no meio do verde</em></h2>
         <p>Aniversário, festa infantil nas férias, Carnaval, chá revelação ou encontro da firma: junte todo mundo num quintal com jardim, churrasqueira, forno a lenha e salão coberto, sem ninguém precisar arrumar a casa nem pegar estrada. Os sábados são os primeiros a sair, então vale garantir a data cedo.</p>
+      </div>
+      <div class="season-offer">
         <p class="offer"><span>Sábado ou domingo<br>a partir de <b>R$&nbsp;1.300</b></span><span>Segunda a quinta, fora feriado<br>a partir de <b>R$&nbsp;650</b></span></p>
         <a class="btn btn-brass" data-wa="Olá! Vim pelo site do Eco Espaço & Lazer e quero saber as datas livres de 2027." href="https://wa.me/5511950622563" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#i-wa"/></svg>Ver datas de 2027
         </a>
       </div>
-      <figure class="season-photo">
-        <picture><source type="image/webp" srcset="img/area-gourmet-640.webp 640w, img/area-gourmet.webp 900w" sizes="(max-width: 860px) 100vw, 42vw"><img src="img/area-gourmet-640.jpg" srcset="img/area-gourmet-640.jpg 640w, img/area-gourmet.jpg 900w" sizes="(max-width: 860px) 100vw, 42vw" alt="Área gourmet com churrasqueira, forno a lenha, bar e buffet montado" loading="lazy" width="900" height="1200"></picture>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="passeio">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Um passeio pela casa</span>
-        <h2>Do portão ao forno a lenha</h2>
-        <p class="lede">O caminho que os seus convidados fazem quando chegam. Toque nas fotos para ampliar.</p>
-      </div>
-      <ol class="tour">
-        <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/corredor-entrada.jpg" data-cap="Corredor de entrada"><picture><source type="image/webp" srcset="img/corredor-entrada-640.webp"><img src="img/corredor-entrada-640.jpg" alt="Corredor de entrada com cerca viva de um lado e plantas do outro" loading="lazy" width="640" height="853"></picture></button></div>
-          <div class="stop-text"><h3>A chegada pelo corredor verde</h3><p>Da rua, um corredor coberto entre a cerca viva e as plantas já avisa que a festa vai ser diferente.</p></div>
-        </li>
-        <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="Pátio com palmeira e jardim tropical"><picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira, bananeiras e piso de pedra" loading="lazy" width="640" height="853"></picture></button></div>
-          <div class="stop-text"><h3>O pátio da palmeira</h3><p>O coração da casa. Palmeira alta, bananeiras, helicônias e luzes de jardim que acendem quando escurece. É aqui que todo mundo tira foto.</p></div>
-        </li>
-        <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/salao-coberto.jpg" data-cap="Salão coberto"><picture><source type="image/webp" srcset="img/salao-coberto-640.webp"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com telhado aparente, vigas de madeira e mesas com toalha" loading="lazy" width="640" height="853"></picture></button></div>
-          <div class="stop-text"><h3>O salão coberto</h3><p>Telha aparente, vigas de madeira, folhagens penduradas e ventilador de teto. Cabe a mesa da família inteira, com o jardim logo ao lado.</p></div>
-        </li>
-        <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><picture><source type="image/webp" srcset="img/area-gourmet-640.webp"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira de tijolo, forno a lenha, balcão de bar e buffet montado" loading="lazy" width="640" height="853"></picture></button></div>
-          <div class="stop-text"><h3>Churrasqueira, forno a lenha e bar</h3><p>Churrasqueira de tijolo, forno para pizza e balcão de bar em granito, com placas antigas e discos na parede. O cheiro de churrasco chega antes do convite.</p></div>
-        </li>
-        <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/patio-area-relogios.jpg" data-cap="Pátio do guarda-sol e área dos relógios"><picture><source type="image/webp" srcset="img/patio-area-relogios-640.webp"><img src="img/patio-area-relogios-640.jpg" alt="Pátio com guarda-sol colorido, mesas e área coberta com parede de relógios" loading="lazy" width="640" height="853"></picture></button></div>
-          <div class="stop-text"><h3>O lado do sol</h3><p>Guarda-sol, mesas no pátio e, logo atrás, a área coberta com a parede de relógios. Se chover, a festa passa para os salões cobertos sem perder a vista do jardim.</p></div>
-        </li>
-        <li class="stop">
-          <div class="stop-photo"><button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><picture><source type="image/webp" srcset="img/cozinha-apoio-640.webp"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira, pia e armários" loading="lazy" width="640" height="743"></picture></button></div>
-          <div class="stop-text"><h3>Os bastidores</h3><p>Cozinha completa com fogão, geladeira e bancada para o seu buffet, salão de apoio perto dos banheiros e uma sala de descanso para quem precisa de um respiro.</p></div>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -647,33 +753,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     </div>
   </section>
 
-  <section class="section" id="galeria">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Galeria</span>
-        <h2>Mais fotos da casa</h2>
-      </div>
-      <div class="gallery">
-        <button type="button" data-lb="img/hero-jardim-palmeira.jpg" data-cap="Jardim com palmeira"><picture><source type="image/webp" srcset="img/hero-jardim-palmeira-640.webp"><img src="img/hero-jardim-palmeira-640.jpg" alt="Jardim com palmeira, bananeiras e caminho de pedras" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/patio-guarda-sol.jpg" data-cap="Pátio com guarda-sol"><picture><source type="image/webp" srcset="img/patio-guarda-sol-640.webp"><img src="img/patio-guarda-sol-640.jpg" alt="Pátio com palmeira, guarda-sol e mesas brancas" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/salao-coberto.jpg" data-cap="Salão coberto"><picture><source type="image/webp" srcset="img/salao-coberto-640.webp"><img src="img/salao-coberto-640.jpg" alt="Salão coberto com vigas de madeira e mesas com toalha" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/area-gourmet.jpg" data-cap="Churrasqueira, forno a lenha e bar"><picture><source type="image/webp" srcset="img/area-gourmet-640.webp"><img src="img/area-gourmet-640.jpg" alt="Área gourmet com churrasqueira, forno a lenha e bar" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/patio-vista-coberta.jpg" data-cap="Pátio visto da área coberta"><picture><source type="image/webp" srcset="img/patio-vista-coberta-640.webp"><img src="img/patio-vista-coberta-640.jpg" alt="Pátio com palmeira visto da área coberta" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/salao-apoio.jpg" data-cap="Salão de apoio"><picture><source type="image/webp" srcset="img/salao-apoio-640.webp"><img src="img/salao-apoio-640.jpg" alt="Salão de apoio azulejado com sofá e mesas" loading="lazy" width="640" height="725"></picture></button>
-        <button type="button" data-lb="img/cozinha-apoio.jpg" data-cap="Cozinha de apoio"><picture><source type="image/webp" srcset="img/cozinha-apoio-640.webp"><img src="img/cozinha-apoio-640.jpg" alt="Cozinha de apoio com fogão, geladeira e armários" loading="lazy" width="640" height="743"></picture></button>
-        <button type="button" data-lb="img/sala-descanso.jpg" data-cap="Sala de descanso"><picture><source type="image/webp" srcset="img/sala-descanso-640.webp"><img src="img/sala-descanso-640.jpg" alt="Sala de descanso com sofás, mesa de centro e pôsteres de cinema" loading="lazy" width="800" height="682"></picture></button>
-      </div>
-      <p class="lede gallery-night">Quando anoitece, as luzes do jardim acendem.</p>
-      <div class="gallery">
-        <button type="button" data-lb="img/palmeira-flores-roxas.jpg" data-cap="Palmeira e flores ao anoitecer"><picture><source type="image/webp" srcset="img/palmeira-flores-roxas-640.webp"><img src="img/palmeira-flores-roxas-640.jpg" alt="Palmeira e flores roxas do jardim sob o céu azul do anoitecer" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/patio-palmeira-noite.jpg" data-cap="Pátio à noite, com o jardim iluminado"><picture><source type="image/webp" srcset="img/patio-palmeira-noite-640.webp"><img src="img/patio-palmeira-noite-640.jpg" alt="Pátio à noite, com a palmeira e o jardim iluminado" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/corredor-iluminado.jpg" data-cap="Corredor de entrada à noite"><picture><source type="image/webp" srcset="img/corredor-iluminado-640.webp"><img src="img/corredor-iluminado-640.jpg" alt="Corredor de entrada coberto, com plantas dos dois lados e luzes no chão" loading="lazy" width="640" height="853"></picture></button>
-        <button type="button" data-lb="img/churrasqueira-balcao.jpg" data-cap="Churrasqueira e balcão do bar"><picture><source type="image/webp" srcset="img/churrasqueira-balcao-640.webp"><img src="img/churrasqueira-balcao-640.jpg" alt="Churrasqueira de tijolo e balcão curvo de granito, com luzes pendentes" loading="lazy" width="640" height="853"></picture></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="duvidas" style="padding-top:0">
+  <section class="section" id="duvidas">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Dúvidas</span>
@@ -732,7 +812,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <button class="lb-btn lb-close" type="button" aria-label="Fechar">×</button>
   <button class="lb-btn lb-prev" type="button" aria-label="Foto anterior">‹</button>
-  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <figure><img id="lb-img" alt=""><figcaption><span id="lb-cap"></span><small id="lb-n"></small></figcaption></figure>
   <button class="lb-btn lb-next" type="button" aria-label="Próxima foto">›</button>
 </div>
 
@@ -865,20 +945,99 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     document.body.appendChild(a); a.click(); a.remove();
   });
 
-  // Visualizador de fotos
-  var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), cap = document.getElementById("lb-cap");
-  var items = [].slice.call(document.querySelectorAll("[data-lb]")), idx = 0, last = null;
-  function show(i) { idx = (i + items.length) % items.length; var it = items[idx]; img.src = it.getAttribute("data-lb"); img.alt = it.querySelector("img").alt; cap.textContent = it.getAttribute("data-cap") || ""; }
-  items.forEach(function (it, i) { it.addEventListener("click", function () { last = it; show(i); lb.hidden = false; lb.querySelector(".lb-close").focus(); }); });
-  function close() { lb.hidden = true; if (last) last.focus(); }
-  lb.querySelector(".lb-close").addEventListener("click", close);
+  // Passeio pela casa: botões de ambiente, setas, barra de progresso e as próximas fotos já carregadas antes de aparecerem
+  var reel = document.getElementById("reel"), shots = [].slice.call(reel.querySelectorAll(".shot[data-g]")), todas = [].slice.call(reel.querySelectorAll(".shot"));
+  var chips = [].slice.call(document.querySelectorAll(".chip")), setas = [].slice.call(document.querySelectorAll(".reel-btn"));
+  var barra = document.getElementById("reel-bar"), conta = document.getElementById("reel-count");
+  var calmo = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), naFila = false, pronto = false;
+  function margem() { return parseFloat(getComputedStyle(reel).paddingLeft) || 0; }
+  function passo() { return todas.length > 1 ? todas[1].offsetLeft - todas[0].offsetLeft : reel.clientWidth; }
+  function rolar(x, suave) { if (suave && !calmo && reel.scrollTo) reel.scrollTo({ left: x, behavior: "smooth" }); else reel.scrollLeft = x; }
+  function ler() {
+    naFila = false;
+    var max = reel.scrollWidth - reel.clientWidth, x = reel.scrollLeft, m = margem(), i = 0, d = Infinity;
+    todas.forEach(function (li, k) { var dd = Math.abs(li.offsetLeft - m - x); if (dd < d) { d = dd; i = k; } });
+    if (max > 2 && x >= max - 2) i = shots.length - 1; // fim da fila: vale a última foto
+    i = Math.min(i, shots.length - 1);
+    var g = shots[i].getAttribute("data-g"), f = reel.clientWidth / reel.scrollWidth, cabem = Math.ceil(reel.clientWidth / passo());
+    chips.forEach(function (c) { if (c.getAttribute("data-go") === g) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current"); });
+    conta.textContent = (i + 1) + " / " + shots.length;
+    barra.style.width = (f * 100) + "%"; barra.style.transform = "translateX(" + (max > 0 ? x / max * (1 - f) / f * 100 : 0) + "%)";
+    if (setas.length) { setas[0].disabled = x <= 2; setas[1].disabled = x >= max - 2; }
+    if (pronto) for (var k = i; k < Math.min(shots.length, i + cabem + 2); k++) { var im = shots[k].querySelector("img"); if (im.loading === "lazy") im.loading = "eager"; }
+  }
+  function pedir() { if (naFila) return; naFila = true; if (window.requestAnimationFrame) requestAnimationFrame(ler); else setTimeout(ler, 50); }
+  reel.addEventListener("scroll", function () { pronto = true; pedir(); }, { passive: true });
+  window.addEventListener("resize", pedir);
+  chips.forEach(function (c) {
+    c.addEventListener("click", function (e) {
+      var alvo = reel.querySelector('.shot[data-g="' + c.getAttribute("data-go") + '"]');
+      if (!alvo) return;
+      e.preventDefault(); pronto = true; rolar(alvo.offsetLeft - margem(), true);
+    });
+  });
+  setas.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = passo(), n = Math.max(1, Math.floor((reel.clientWidth - 2 * margem() + 12) / p));
+      pronto = true; rolar(Math.round(reel.scrollLeft / p) * p + (+b.getAttribute("data-dir")) * n * p, true);
+    });
+  });
+  document.getElementById("reel-meta").hidden = false;
+  ler();
+  // As primeiras fotos da fila começam a baixar quando a galeria está chegando na tela
+  if (window.IntersectionObserver) {
+    var olho = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { olho.disconnect(); pronto = true; ler(); } }, { rootMargin: "200px 0px" });
+    olho.observe(reel);
+  } else { pronto = true; ler(); }
+
+  // Foto ampliada: a miniatura aparece na hora e a foto grande entra quando termina de baixar. O botão Voltar do celular fecha a foto.
+  var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), cap = document.getElementById("lb-cap"), num = document.getElementById("lb-n");
+  var items = [].slice.call(document.querySelectorAll("[data-lb]")), idx = 0, comHist = false;
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    var it = items[idx], th = it.querySelector("img"), grande = it.getAttribute("data-lb"), hi = new Image();
+    img.alt = th.alt; cap.textContent = it.getAttribute("data-cap") || ""; num.textContent = (idx + 1) + " / " + items.length;
+    img.style.setProperty("--r", (th.getAttribute("width") / th.getAttribute("height")).toFixed(4));
+    img.src = th.complete && th.naturalWidth ? (th.currentSrc || th.src) : grande;
+    hi.onload = function () { if (items[idx] === it && !lb.hidden) img.src = grande; };
+    hi.src = grande;
+    new Image().src = items[(idx + 1) % items.length].getAttribute("data-lb");
+  }
+  function abrir(i) {
+    lb.hidden = false; show(i); document.documentElement.classList.add("lb-open");
+    try { history.pushState({ ecoFoto: 1 }, ""); comHist = true; } catch (e) { comHist = false; }
+    lb.querySelector(".lb-close").focus();
+  }
+  function fechar(peloVoltar) {
+    if (lb.hidden) return;
+    lb.hidden = true; document.documentElement.classList.remove("lb-open");
+    var it = items[idx], li = it.closest ? it.closest(".shot") : null;
+    if (li) { pronto = true; rolar(li.offsetLeft - margem(), false); } // a fila fica na foto em que a pessoa parou
+    try { it.focus({ preventScroll: true }); } catch (e) { it.focus(); }
+    if (comHist && !peloVoltar) { comHist = false; history.back(); }
+    comHist = false;
+  }
+  items.forEach(function (it, i) { it.addEventListener("click", function () { abrir(i); }); });
+  window.addEventListener("popstate", function () { fechar(true); });
+  lb.querySelector(".lb-close").addEventListener("click", function () { fechar(); });
   lb.querySelector(".lb-prev").addEventListener("click", function () { show(idx - 1); });
   lb.querySelector(".lb-next").addEventListener("click", function () { show(idx + 1); });
-  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
-  document.addEventListener("keydown", function (e) { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1); });
-  var sx = null;
-  lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); sx = null; });
+  lb.addEventListener("click", function (e) { if (e.target === lb) fechar(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") fechar(); if (e.key === "ArrowLeft") show(idx - 1); if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "Tab") { // o Tab fica dando a volta nos três botões da foto ampliada, sem escapar para a página de trás
+      var bs = lb.querySelectorAll("button"), a = document.activeElement, ult = bs[bs.length - 1];
+      if (!lb.contains(a) || (e.shiftKey ? a === bs[0] : a === ult)) { e.preventDefault(); (e.shiftKey ? ult : bs[0]).focus(); }
+    }
+  });
+  var sx = null, sy = 0;
+  lb.addEventListener("touchstart", function (e) { if (e.touches.length > 1) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+  });
 
   document.getElementById("ano").textContent = new Date().getFullYear();
 })();
