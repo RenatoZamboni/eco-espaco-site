@@ -45,12 +45,26 @@ A galeria "Um passeio pela casa" é uma fila só, de arrastar para o lado, logo 
 
 ## Fundo claro ou escuro
 
-O fundo se escolhe na primeira linha do `index.html`, na tag `<html>`:
+A página abre clara. No topo há um botão redondo (lua no modo claro, sol no escuro) para quem prefere o modo escuro. A escolha fica guardada no navegador da pessoa (chave `eco-tema`) e vale para as próximas visitas dela.
 
-- `data-theme="light"` deixa a página sempre clara, mesmo em celular no modo escuro. Sem ele, a página acompanha o celular.
+O modo de abertura se escolhe na primeira linha do `index.html`, na tag `<html>`:
+
+- `data-theme="light"` abre a página clara, mesmo em celular no modo escuro. Com `data-theme="dark"` ela abre escura. Sem ele, acompanha o celular. Em qualquer caso, quem usou o botão continua vendo o modo que escolheu.
 - `data-faixas="claras"` deixa as faixas da Agenda e do Onde fica em tom de areia. Sem ele, as duas ficam escuras.
 
 O rodapé e a foto ampliada são sempre escuros.
+
+## Cores e contraste
+
+As cores ficam no começo do `<style>`: um bloco para o modo claro e dois iguais para o escuro (um para quem escolheu no botão, outro para quando a página acompanha o celular). Ao mudar uma cor do escuro, mude nos dois.
+
+O site é lido no celular, muitas vezes no sol e por gente mais velha, então o texto segue o contraste reforçado da W3C (WCAG 1.4.6): pelo menos 7 para 1 em texto normal e 4,5 para 1 em texto grande. Na prática:
+
+- texto principal em `--ink`, texto de apoio em `--ink-2`;
+- dourado de letra pequena em `--brass-ink` e dourado de título em `--brass-tit`. O `--brass` é só enfeite (ícones e marcadores), nunca letra;
+- preço sempre em `--ink`, dentro de uma caixa com contorno em `--ink` (capa, tabela de preços e Agenda);
+- campos do formulário com contorno em `--line-2`, que fica preto quando o campo está em uso;
+- nenhuma letra menor que 14px. Texto corrido tem 15px ou mais.
 
 ## Domínio
 
